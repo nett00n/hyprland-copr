@@ -1,13 +1,13 @@
 %global debug_package %{nil}
 
 Name:           bluemancz-hyprland-monitors
-Version:        0.9.2
-Release:        2%{?dist}
+Version:        0.10.0
+Release:        1%{?dist}
 Summary:        Monitor management utilities for Hyprland
 BuildArch:      noarch
 License:        MIT
 URL:            https://github.com/BlueManCZ/hyprland-monitors
-Source0:        https://github.com/BlueManCZ/hyprland-monitors/archive/refs/tags/v0.9.2.tar.gz#/bluemancz-hyprland-monitors-0.9.2.tar.gz
+Source0:        https://github.com/BlueManCZ/hyprland-monitors/archive/refs/tags/v0.10.0.tar.gz#/bluemancz-hyprland-monitors-0.10.0.tar.gz
 
 BuildRequires:  pyproject-rpm-macros
 BuildRequires:  python3-devel
@@ -45,6 +45,6 @@ Package info:
 %license LICENSE
 
 %changelog
-* Tue Nov 24 2026 nett00n <copr@nett00n.org> - 0.9.2-2
+* Tue Dec 01 2026 nett00n <copr@nett00n.org> - 0.10.0-1
 
-- Update to 0.9.2
+- Update to 0.10.0

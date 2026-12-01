@@ -1,7 +1,7 @@
 
 Name:           hare-ev
 Version:        0.26.0.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Event loop library for Hare
 BuildArch:      noarch
 License:        MPL-2.0
@@ -49,6 +49,6 @@ Development files for hare-ev.
 %files devel
 
 %changelog
-* Thu Nov 05 2026 nett00n <copr@nett00n.org> - 0.26.0.0-2
+* Tue Dec 01 2026 nett00n <copr@nett00n.org> - 0.26.0.0-3
 
 - Update to 0.26.0.0

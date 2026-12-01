@@ -1,12 +1,12 @@
 %global debug_package %{nil}
 
 Name:           hare
-Version:        0.26.0.1
-Release:        2%{?dist}
+Version:        0.26.3
+Release:        1%{?dist}
 Summary:        Hare programming language driver and standard library
 License:        MPL-2.0
 URL:            https://git.sr.ht/~sircmpwn/hare
-Source0:        https://git.sr.ht/~sircmpwn/hare/archive/0.26.0.1.tar.gz#/hare-0.26.0.1.tar.gz
+Source0:        https://git.sr.ht/~sircmpwn/hare/archive/0.26.3.tar.gz#/hare-0.26.3.tar.gz
 
 BuildRequires:  binutils
 BuildRequires:  harec
@@ -63,6 +63,6 @@ Development files for hare.
 %files devel
 
 %changelog
-* Thu Nov 05 2026 nett00n <copr@nett00n.org> - 0.26.0.1-2
+* Tue Dec 01 2026 nett00n <copr@nett00n.org> - 0.26.3-1
 
-- Update to 0.26.0.1
+- Update to 0.26.3

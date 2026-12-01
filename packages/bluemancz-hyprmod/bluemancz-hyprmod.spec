@@ -2,7 +2,7 @@
 
 Name:           bluemancz-hyprmod
 Version:        0.6.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        A native GTK4/libadwaita settings app for Hyprland
 BuildArch:      noarch
 License:        GPL-3.0-or-later
@@ -61,6 +61,6 @@ install -Dm0644 data/metainfo/io.github.bluemancz.hyprmod.metainfo.xml -t %{buil
 %{_metainfodir}/io.github.bluemancz.hyprmod.metainfo.xml
 
 %changelog
-* Tue Nov 24 2026 nett00n <copr@nett00n.org> - 0.6.0-2
+* Tue Dec 01 2026 nett00n <copr@nett00n.org> - 0.6.0-3
 
 - Update to 0.6.0

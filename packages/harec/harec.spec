@@ -1,11 +1,11 @@
 
 Name:           harec
-Version:        0.26.0
-Release:        2%{?dist}
+Version:        0.26.3
+Release:        1%{?dist}
 Summary:        Hare compiler
 License:        GPL-3.0-or-later
 URL:            https://git.sr.ht/~sircmpwn/harec
-Source0:        https://git.sr.ht/~sircmpwn/harec/archive/0.26.0.tar.gz#/harec-0.26.0.tar.gz
+Source0:        https://git.sr.ht/~sircmpwn/harec/archive/0.26.3.tar.gz#/harec-0.26.3.tar.gz
 
 BuildRequires:  gcc
 BuildRequires:  make
@@ -51,6 +51,6 @@ Development files for harec.
 %files devel
 
 %changelog
-* Thu Nov 05 2026 nett00n <copr@nett00n.org> - 0.26.0-2
+* Tue Dec 01 2026 nett00n <copr@nett00n.org> - 0.26.3-1
 
-- Update to 0.26.0
+- Update to 0.26.3

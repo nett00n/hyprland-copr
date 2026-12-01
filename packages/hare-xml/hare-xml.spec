@@ -1,7 +1,7 @@
 
 Name:           hare-xml
 Version:        0.25.2.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        XML parser library for Hare
 BuildArch:      noarch
 License:        MPL-2.0
@@ -49,6 +49,6 @@ Development files for hare-xml.
 %files devel
 
 %changelog
-* Thu Nov 05 2026 nett00n <copr@nett00n.org> - 0.25.2.0-2
+* Tue Dec 01 2026 nett00n <copr@nett00n.org> - 0.25.2.0-3
 
 - Update to 0.25.2.0

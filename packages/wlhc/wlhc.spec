@@ -1,8 +1,10 @@
 %global debug_package %{nil}
+%global upstream_commit_subject make: create leading directories when installing
+%global upstream_commits 17
 
 Name:           wlhc
 Version:        0.1.1
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Execute a command when the pointer touches a screen corner
 License:        ISC
 URL:            https://git.sr.ht/~whynothugo/wlhc
@@ -55,7 +57,7 @@ Development files for wlhc.
 %files devel
 
 %changelog
-* Sat May 30 2026 nett00n <copr@nett00n.org> - 0.1.1-4
+* Sat May 30 2026 nett00n <copr@nett00n.org> - 0.1.1-5
 
 - Version 0.1.1
 - -----BEGIN PGP SIGNATURE-----

@@ -1,7 +1,7 @@
 
 Name:           5mdt-playerctl
 Version:        2.6.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        MPRIS media player command-line controller (5mdt fork)
 License:        LGPL-3.0-or-later
 URL:            https://github.com/5mdt/playerctl
@@ -73,6 +73,6 @@ Development files for 5mdt-playerctl.
 %{_libdir}/pkgconfig/playerctl.pc
 
 %changelog
-* Thu Nov 26 2026 nett00n <copr@nett00n.org> - 2.6.0-2
+* Tue Dec 01 2026 nett00n <copr@nett00n.org> - 2.6.0-3
 
 - Update to 2.6.0

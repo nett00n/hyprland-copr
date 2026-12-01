@@ -49,7 +49,7 @@
   provides:
   - playerctl
   - playerctl-libs
-  release: 2
+  release: 3
   requires: []
   rpm:
     no_debug_package: false
@@ -188,7 +188,7 @@ bare:
   - '%{_mandir}/man1/bare.1*'
   - '%{_mandir}/man5/bare.5*'
   license: MIT
-  release: 12
+  release: 13
   requires: []
   rpm:
     no_debug_package: false
@@ -259,7 +259,7 @@ bluemancz-hyprland-monitors:
   - '%doc README.md'
   - '%license LICENSE'
   license: MIT
-  release: 2
+  release: 1
   requires:
   - bluemancz-hyprland-socket
   rpm:
@@ -271,7 +271,7 @@ bluemancz-hyprland-monitors:
     name: hyprland-monitors
   summary: Monitor management utilities for Hyprland
   url: https://github.com/BlueManCZ/hyprland-monitors
-  version: 0.9.2
+  version: 0.10.0
 bluemancz-hyprland-schema:
   auto_update:
     release_type: latest-tag
@@ -366,7 +366,7 @@ bluemancz-hyprland-state:
   - '%doc README.md'
   - '%license LICENSE'
   license: MIT
-  release: 2
+  release: 3
   requires:
   - bluemancz-hyprland-config
   - bluemancz-hyprland-monitors
@@ -418,7 +418,7 @@ bluemancz-hyprmod:
   - '%{_datadir}/icons/hicolor/scalable/apps/io.github.bluemancz.hyprmod.svg'
   - '%{_metainfodir}/io.github.bluemancz.hyprmod.metainfo.xml'
   license: GPL-3.0-or-later
-  release: 2
+  release: 3
   requires:
   - bluemancz-hyprland-config
   - bluemancz-hyprland-monitors
@@ -766,7 +766,7 @@ hare:
   - '%{_mandir}/man5/hare*.5*'
   - '%{_prefix}/src/hare/stdlib'
   license: MPL-2.0
-  release: 2
+  release: 1
   requires:
   - binutils
   - harec
@@ -779,7 +779,7 @@ hare:
     name: hare
   summary: Hare programming language driver and standard library
   url: https://git.sr.ht/~sircmpwn/hare
-  version: 0.26.0.1
+  version: 0.26.3
 hare-ev:
   auto_update:
     release_type: latest-tag
@@ -803,7 +803,7 @@ hare-ev:
   - '%license COPYING'
   - '%{_prefix}/src/hare/third-party/ev'
   license: MPL-2.0
-  release: 2
+  release: 3
   requires:
   - hare
   rpm:
@@ -855,11 +855,11 @@ hare-wayland:
     archives:
     - '%{url}/archive/%{commit}.tar.gz'
     commit:
-      date: '20260821'
-      full: fbcd672f0b2a5569cf2ca501f382daef8e49ff4f
+      date: '20261126'
+      full: fe6ad0e7098f121a4d5abc97e58879564b4fd09e
   summary: Wayland client bindings and protocol scanner for Hare
   url: https://git.sr.ht/~sircmpwn/hare-wayland
-  version: 0^20260821gitfbcd672
+  version: 0^20261126gitfe6ad0e
 hare-xml:
   auto_update:
     release_type: latest-tag
@@ -883,7 +883,7 @@ hare-xml:
   - '%license COPYING'
   - '%{_prefix}/src/hare/third-party/format/xml'
   license: MPL-2.0
-  release: 2
+  release: 3
   requires:
   - hare
   rpm:
@@ -921,7 +921,7 @@ harec:
   - '%license COPYING'
   - '%{_bindir}/harec'
   license: GPL-3.0-or-later
-  release: 2
+  release: 1
   requires:
   - qbe
   rpm:
@@ -932,7 +932,7 @@ harec:
     name: harec
   summary: Hare compiler
   url: https://git.sr.ht/~sircmpwn/harec
-  version: 0.26.0
+  version: 0.26.3
 hellwal:
   build:
     commands:
@@ -1040,13 +1040,13 @@ hyprgraphics:
   - '%license LICENSE'
   - '%{_libdir}/libhyprgraphics.so*'
   license: BSD-3-Clause
-  release: 2
+  release: 1
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
   summary: Small C++ library for graphics utilities across the Hypr ecosystem
   url: https://github.com/hyprwm/hyprgraphics
-  version: 0.6.0
+  version: 0.7.0
 hypridle:
   build:
     system: cmake
@@ -1194,7 +1194,7 @@ Hyprland:
   license: BSD-3-Clause
   recommends:
   - uwsm
-  release: 3
+  release: 4
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1230,7 +1230,7 @@ hyprland-guiutils:
   - '%license LICENSE'
   - '%{_bindir}/hyprland-*'
   license: BSD-3-Clause
-  release: 20
+  release: 21
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1331,7 +1331,7 @@ hyprland-plugins:
   - '%{_prefix}/lib/libhyprbars.so'
   - '%{_prefix}/lib/libhyprfocus.so'
   license: BSD-3-Clause
-  release: 33
+  release: 34
   source:
     archives:
     - '%{url}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz'
@@ -1480,7 +1480,7 @@ hyprlauncher:
   - '%license LICENSE'
   - '%{_bindir}/hyprlauncher'
   license: BSD-3-Clause
-  release: 5
+  release: 6
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1522,7 +1522,7 @@ hyprlock:
   - '%{_datadir}/hypr/hyprlock.conf'
   - '%{_sysconfdir}/pam.d/hyprlock'
   license: BSD-3-Clause
-  release: 2
+  release: 3
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1570,7 +1570,7 @@ hyprpaper:
   - '%{_bindir}/hyprpaper'
   - '%{_userunitdir}/hyprpaper.service'
   license: BSD-3-Clause
-  release: 2
+  release: 3
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1639,7 +1639,7 @@ hyprpolkitagent:
   - '%{_libexecdir}/hyprpolkitagent'
   - '%{_userunitdir}/hyprpolkitagent.service'
   license: BSD-3-Clause
-  release: 10
+  release: 11
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1673,7 +1673,7 @@ hyprpwcenter:
   - '%{_bindir}/hyprpwcenter'
   - '%{_datadir}/applications/hyprpwcenter.desktop'
   license: BSD-3-Clause
-  release: 26
+  release: 27
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1784,7 +1784,7 @@ hyprshutdown:
   - '%license LICENSE'
   - '%{_bindir}/hyprshutdown'
   license: BSD-3-Clause
-  release: 3
+  release: 4
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1863,7 +1863,7 @@ hyprsysteminfo:
   - '%{_bindir}/hyprsysteminfo'
   - '%{_datadir}/applications/hyprsysteminfo.desktop'
   license: BSD-3-Clause
-  release: 33
+  release: 34
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1909,13 +1909,13 @@ hyprtoolkit:
   - '%license LICENSE'
   - '%{_libdir}/libhyprtoolkit.so*'
   license: BSD-3-Clause
-  release: 9
+  release: 1
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
   summary: A modern C++ Wayland-native GUI toolkit
   url: https://github.com/hyprwm/hyprtoolkit
-  version: 0.6.0
+  version: 0.7.0
 hyprutils:
   build:
     system: cmake
@@ -2031,7 +2031,7 @@ imageio-ffmpeg:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
   summary: FFMPEG wrapper for Python
   url: https://github.com/imageio/imageio-ffmpeg
-  version: 0.8.1
+  version: 0.8.2
 ironbar:
   build:
     commands: []
@@ -2791,7 +2791,7 @@ satty:
   - '%license LICENSE'
   - '%{_bindir}/satty'
   license: MPL-2.0
-  release: 11
+  release: 1
   requires: []
   rpm:
     no_debug_package: false
@@ -2802,7 +2802,7 @@ satty:
     name: Satty
   summary: Satty - Modern Screenshot Annotation
   url: https://github.com/gabm/satty
-  version: 0.22.0
+  version: 0.23.0
 screeninfo:
   auto_update:
     release_type: latest-tag
@@ -3119,7 +3119,7 @@ usbtree:
     - '%{name}-%{version}-vendor.tar.gz'
   summary: Live USB device tree in your terminal
   url: https://github.com/gnomeria/usbtree
-  version: 0.1.2
+  version: 0.1.4
 uwsm:
   build:
     commands: []
@@ -3357,7 +3357,7 @@ waypaper:
   - '%doc README.md'
   - '%license LICENSE'
   license: GPL-3.0-or-later
-  release: 5
+  release: 6
   requires:
   - gtk3
   - imageio-ffmpeg
@@ -3440,7 +3440,7 @@ wlhc:
   - '%license LICENCE.md'
   - '%{_bindir}/wlhc'
   license: ISC
-  release: 4
+  release: 5
   requires: []
   rpm:
     no_debug_package: true
@@ -3547,7 +3547,7 @@ xdg-desktop-portal-hyprland:
   - '%{_libexecdir}/%{name}'
   - '%{_userunitdir}/%{name}.service'
   license: BSD-3-Clause
-  release: 3
+  release: 4
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'

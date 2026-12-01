@@ -1,15 +1,17 @@
 %global debug_package %{nil}
-%global commit fbcd672f0b2a5569cf2ca501f382daef8e49ff4f
+%global commit fe6ad0e7098f121a4d5abc97e58879564b4fd09e
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20260821
+%global commitdate 20261126
+%global upstream_commit_subject Do not crash when receiving event for deleted object
+%global upstream_commits 110
 
 Name:           hare-wayland
-Version:        0^20260821gitfbcd672
+Version:        0^20261126gitfe6ad0e
 Release:        1%{?dist}
 Summary:        Wayland client bindings and protocol scanner for Hare
 License:        MPL-2.0
 URL:            https://git.sr.ht/~sircmpwn/hare-wayland
-Source0:        https://git.sr.ht/~sircmpwn/hare-wayland/archive/fbcd672f0b2a5569cf2ca501f382daef8e49ff4f.tar.gz
+Source0:        https://git.sr.ht/~sircmpwn/hare-wayland/archive/fe6ad0e7098f121a4d5abc97e58879564b4fd09e.tar.gz
 
 BuildRequires:  hare
 BuildRequires:  hare-xml
@@ -32,7 +34,7 @@ Source repository: https://github.com/nett00n/hyprland-copr
 COPR repository:   https://copr.fedorainfracloud.org/coprs/nett00n/hyprland/
 
 Package info:
-Commit:            fbcd672f0b2a5569cf2ca501f382daef8e49ff4f
+Commit:            fe6ad0e7098f121a4d5abc97e58879564b4fd09e
 
 %prep
 %autosetup -p1 -n %{name}-%{commit}
@@ -59,10 +61,10 @@ Development files for hare-wayland.
 %files devel
 
 %changelog
-* Sat Aug 08 2026 nett00n <copr@nett00n.org> - 0^20260821gitfbcd672-1
+* Wed Nov 25 2026 nett00n <copr@nett00n.org> - 0^20261126gitfe6ad0e-1
 
-- Implement parsing "deprecated-since" attribute in entries.
-- According to the Wayland documentation, entry elements can have the
-- attribute "deprecated-since". It is for instance the case in the 1.26.0
-- wayland release in wl_shm::error. This causes the current hare-wlscanner
-- to abort when parsing wayland.xml.
+- Do not crash when receiving event for deleted object
+- Hari produces this because we delete a wl_buffer when resizing it at
+- its first roundtrip. Am not sure we want to keep a trace of deleted
+- objects, so let's just swallow this event here.
+- Signed-off-by: Willow Barraco <contact@willowbarraco.fr>

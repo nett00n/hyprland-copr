@@ -2,7 +2,7 @@
 
 Name:           bluemancz-hyprland-state
 Version:        0.4.9
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Live state interface for Hyprland — options, animations, monitors, binds, and devices
 BuildArch:      noarch
 License:        MIT
@@ -48,6 +48,6 @@ Package info:
 %license LICENSE
 
 %changelog
-* Tue Nov 24 2026 nett00n <copr@nett00n.org> - 0.4.9-2
+* Tue Dec 01 2026 nett00n <copr@nett00n.org> - 0.4.9-3
 
 - Update to 0.4.9
