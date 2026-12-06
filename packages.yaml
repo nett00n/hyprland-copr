@@ -188,7 +188,7 @@ bare:
   - '%{_mandir}/man1/bare.1*'
   - '%{_mandir}/man5/bare.5*'
   license: MIT
-  release: 14
+  release: 15
   requires: []
   rpm:
     no_debug_package: false
@@ -1016,6 +1016,7 @@ hyprgraphics:
   - cmake
   - file-devel
   - gcc-c++
+  - giflib-devel
   - hyprutils-devel
   - librsvg2-devel
   - mesa-libGL-devel
@@ -1040,7 +1041,7 @@ hyprgraphics:
   - '%license LICENSE'
   - '%{_libdir}/libhyprgraphics.so*'
   license: BSD-3-Clause
-  release: 1
+  release: 2
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1194,7 +1195,7 @@ Hyprland:
   license: BSD-3-Clause
   recommends:
   - uwsm
-  release: 5
+  release: 6
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1230,7 +1231,7 @@ hyprland-guiutils:
   - '%license LICENSE'
   - '%{_bindir}/hyprland-*'
   license: BSD-3-Clause
-  release: 22
+  release: 23
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1331,7 +1332,7 @@ hyprland-plugins:
   - '%{_prefix}/lib/libhyprbars.so'
   - '%{_prefix}/lib/libhyprfocus.so'
   license: BSD-3-Clause
-  release: 35
+  release: 36
   source:
     archives:
     - '%{url}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz'
@@ -1480,7 +1481,7 @@ hyprlauncher:
   - '%license LICENSE'
   - '%{_bindir}/hyprlauncher'
   license: BSD-3-Clause
-  release: 7
+  release: 8
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1522,7 +1523,7 @@ hyprlock:
   - '%{_datadir}/hypr/hyprlock.conf'
   - '%{_sysconfdir}/pam.d/hyprlock'
   license: BSD-3-Clause
-  release: 4
+  release: 5
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1570,7 +1571,7 @@ hyprpaper:
   - '%{_bindir}/hyprpaper'
   - '%{_userunitdir}/hyprpaper.service'
   license: BSD-3-Clause
-  release: 4
+  release: 5
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1639,7 +1640,7 @@ hyprpolkitagent:
   - '%{_libexecdir}/hyprpolkitagent'
   - '%{_userunitdir}/hyprpolkitagent.service'
   license: BSD-3-Clause
-  release: 12
+  release: 13
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1673,7 +1674,7 @@ hyprpwcenter:
   - '%{_bindir}/hyprpwcenter'
   - '%{_datadir}/applications/hyprpwcenter.desktop'
   license: BSD-3-Clause
-  release: 28
+  release: 29
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1784,7 +1785,7 @@ hyprshutdown:
   - '%license LICENSE'
   - '%{_bindir}/hyprshutdown'
   license: BSD-3-Clause
-  release: 5
+  release: 6
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1863,7 +1864,7 @@ hyprsysteminfo:
   - '%{_bindir}/hyprsysteminfo'
   - '%{_datadir}/applications/hyprsysteminfo.desktop'
   license: BSD-3-Clause
-  release: 35
+  release: 36
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1909,7 +1910,7 @@ hyprtoolkit:
   - '%license LICENSE'
   - '%{_libdir}/libhyprtoolkit.so*'
   license: BSD-3-Clause
-  release: 2
+  release: 3
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -3418,7 +3419,8 @@ wlhc:
     - make build
     install: []
     no_lto: false
-    prep: []
+    prep:
+    - sed -i -E 's/^(\s*ev::timer_configure\(.*\));$/\1!;/' main.ha
     system: hare
   build_requires:
   - hare
@@ -3440,7 +3442,7 @@ wlhc:
   - '%license LICENCE.md'
   - '%{_bindir}/wlhc'
   license: ISC
-  release: 6
+  release: 7
   requires: []
   rpm:
     no_debug_package: true
@@ -3547,7 +3549,7 @@ xdg-desktop-portal-hyprland:
   - '%{_libexecdir}/%{name}'
   - '%{_userunitdir}/%{name}.service'
   license: BSD-3-Clause
-  release: 5
+  release: 6
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'

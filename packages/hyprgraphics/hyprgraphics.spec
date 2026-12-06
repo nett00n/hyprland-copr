@@ -3,7 +3,7 @@
 
 Name:           hyprgraphics
 Version:        0.8.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Small C++ library for graphics utilities across the Hypr ecosystem
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprgraphics
@@ -12,6 +12,7 @@ Source0:        https://github.com/hyprwm/hyprgraphics/archive/refs/tags/v0.8.0.
 BuildRequires:  cmake
 BuildRequires:  file-devel
 BuildRequires:  gcc-c++
+BuildRequires:  giflib-devel
 BuildRequires:  hyprutils-devel
 BuildRequires:  librsvg2-devel
 BuildRequires:  mesa-libGL-devel
@@ -67,6 +68,6 @@ Development files for hyprgraphics.
 %{_libdir}/pkgconfig/hyprgraphics.pc
 
 %changelog
-* Sat Dec 05 2026 nett00n <copr@nett00n.org> - 0.8.0-1
+* Sat Dec 05 2026 nett00n <copr@nett00n.org> - 0.8.0-2
 
 - VERSION: bump to 0.8.0

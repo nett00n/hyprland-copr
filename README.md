@@ -24,6 +24,15 @@ Feel free to reuse automation from this repository for your own copr-projects
 
 ## News
 
+### 2026-12-06
+
+Fixed Packages:
+
+- hyprgraphics - 0.8.0 needs giflib at build time (added `giflib-devel`), builds again
+- wlhc - builds against hare-ev 0.26.3 again (handles the new error from `ev::timer_configure`)
+
+A package whose rebuild breaks a package depending on it is no longer published to Copr until the dependent builds again, so a dependency update can't leave users with an unbuildable set.
+
 ### 2026-11-26
 
 Added Packages:
@@ -56,12 +65,6 @@ Fixed Packages:
 
 - waylock - pinned to 1.6.0: 1.7.0 needs a newer Zig than Fedora ships and failed on every Fedora version
 - Hyprland - `Hyprland --version` now also shows the build date, branch (the release tag), commit message and commit count instead of `unknown`/`0`
-
-### 2026-11-07
-
-Fixed Packages:
-
-- Waybar - 0.16.0 builds again: it now needs libcava 1.0 or newer, and the old `libcava-v0` build dependency (which installs the same files as `libcava`) was making the build environment impossible to install on every Fedora version
 
 [📝 More posts on GitHub](https://github.com/nett00n/hyprland-copr/blob/main/docs/NEWS.md)
 

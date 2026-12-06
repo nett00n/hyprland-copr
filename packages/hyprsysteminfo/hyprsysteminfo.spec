@@ -3,7 +3,7 @@
 
 Name:           hyprsysteminfo
 Version:        0.2.0
-Release:        35%{?dist}
+Release:        36%{?dist}
 Summary:        System info utility for Hyprland
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprsysteminfo
@@ -63,6 +63,6 @@ sed -i '/find_package(Qt6.*WaylandClient)/a find_package(Qt6 REQUIRED COMPONENTS
 %{_datadir}/applications/hyprsysteminfo.desktop
 
 %changelog
-* Sun Apr 26 2026 nett00n <copr@nett00n.org> - 0.2.0-35
+* Sun Apr 26 2026 nett00n <copr@nett00n.org> - 0.2.0-36
 
 - version: bump to 0.2.0
