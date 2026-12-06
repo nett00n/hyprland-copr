@@ -3,7 +3,7 @@
 
 Name:           hyprland
 Version:        0.57.2
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        A Modern C++ Wayland Compositor
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/Hyprland
@@ -135,6 +135,6 @@ Development files for hyprland.
 %{_includedir}/hyprland/
 
 %changelog
-* Mon Nov 09 2026 nett00n <copr@nett00n.org> - 0.57.2-4
+* Mon Nov 09 2026 nett00n <copr@nett00n.org> - 0.57.2-5
 
 - VERSION: bump to 0.57.2

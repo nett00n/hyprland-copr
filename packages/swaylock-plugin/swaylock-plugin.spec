@@ -1,11 +1,13 @@
+%global upstream_commit_subject build: bump version to 1.8.8
+%global upstream_commits 457
 
 Name:           swaylock-plugin
-Version:        1.8.7
-Release:        2%{?dist}
+Version:        1.8.8
+Release:        1%{?dist}
 Summary:        Swaylock fork that can use a Wayland client as lock screen background
 License:        MIT
 URL:            https://github.com/mstoeckl/swaylock-plugin
-Source0:        https://github.com/mstoeckl/swaylock-plugin/archive/refs/tags/v1.8.7.tar.gz#/swaylock-plugin-1.8.7.tar.gz
+Source0:        https://github.com/mstoeckl/swaylock-plugin/archive/refs/tags/v1.8.8.tar.gz#/swaylock-plugin-1.8.8.tar.gz
 
 BuildRequires:  gcc
 BuildRequires:  meson
@@ -34,8 +36,8 @@ Source repository: https://github.com/nett00n/hyprland-copr
 COPR repository:   https://copr.fedorainfracloud.org/coprs/nett00n/hyprland/
 
 Package info:
-Tag:               v1.8.7
-Commit:            117ed3fe7d68a6f579cac6ce7a1bf82ceddb54d0
+Tag:               v1.8.8
+Commit:            a0154d96d5ced96bfcda7460cfce55a7b7a48686
 
 %prep
 %autosetup -p1
@@ -68,7 +70,7 @@ Development files for swaylock-plugin.
 %files devel
 
 %changelog
-* Fri Jul 10 2026 nett00n <copr@nett00n.org> - 1.8.7-2
+* Thu Dec 03 2026 nett00n <copr@nett00n.org> - 1.8.8-1
 
-- build: bump version to 1.8.7
-- This corresponds to swaylock 1.8.6.
+- build: bump version to 1.8.8
+- This corresponds to a swaylock version a few commits after 1.8.6.

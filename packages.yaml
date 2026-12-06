@@ -188,7 +188,7 @@ bare:
   - '%{_mandir}/man1/bare.1*'
   - '%{_mandir}/man5/bare.5*'
   license: MIT
-  release: 13
+  release: 14
   requires: []
   rpm:
     no_debug_package: false
@@ -517,7 +517,7 @@ cpptrace:
   - '%license LICENSE'
   - '%{_libdir}/libcpptrace.so*'
   license: MIT
-  release: 42
+  release: 43
   requires: []
   rpm:
     no_debug_package: false
@@ -803,7 +803,7 @@ hare-ev:
   - '%license COPYING'
   - '%{_prefix}/src/hare/third-party/ev'
   license: MPL-2.0
-  release: 3
+  release: 1
   requires:
   - hare
   rpm:
@@ -814,7 +814,7 @@ hare-ev:
     - '%{url}/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz'
   summary: Event loop library for Hare
   url: https://git.sr.ht/~sircmpwn/hare-ev
-  version: 0.26.0.0
+  version: 0.26.3.0
 hare-wayland:
   auto_update:
     release_type: latest-commit
@@ -845,7 +845,7 @@ hare-wayland:
   - '%{_bindir}/hare-wlscanner'
   - '%{_prefix}/src/hare/third-party/wayland'
   license: MPL-2.0
-  release: 1
+  release: 2
   requires:
   - hare
   - hare-xml
@@ -883,7 +883,7 @@ hare-xml:
   - '%license COPYING'
   - '%{_prefix}/src/hare/third-party/format/xml'
   license: MPL-2.0
-  release: 3
+  release: 1
   requires:
   - hare
   rpm:
@@ -894,7 +894,7 @@ hare-xml:
     - '%{url}/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz'
   summary: XML parser library for Hare
   url: https://git.sr.ht/~sircmpwn/hare-xml
-  version: 0.25.2.0
+  version: 0.26.3.0
 harec:
   auto_update:
     release_type: latest-tag
@@ -1046,7 +1046,7 @@ hyprgraphics:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
   summary: Small C++ library for graphics utilities across the Hypr ecosystem
   url: https://github.com/hyprwm/hyprgraphics
-  version: 0.7.0
+  version: 0.8.0
 hypridle:
   build:
     system: cmake
@@ -1194,7 +1194,7 @@ Hyprland:
   license: BSD-3-Clause
   recommends:
   - uwsm
-  release: 4
+  release: 5
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1230,7 +1230,7 @@ hyprland-guiutils:
   - '%license LICENSE'
   - '%{_bindir}/hyprland-*'
   license: BSD-3-Clause
-  release: 21
+  release: 22
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1331,7 +1331,7 @@ hyprland-plugins:
   - '%{_prefix}/lib/libhyprbars.so'
   - '%{_prefix}/lib/libhyprfocus.so'
   license: BSD-3-Clause
-  release: 34
+  release: 35
   source:
     archives:
     - '%{url}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz'
@@ -1480,7 +1480,7 @@ hyprlauncher:
   - '%license LICENSE'
   - '%{_bindir}/hyprlauncher'
   license: BSD-3-Clause
-  release: 6
+  release: 7
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1522,7 +1522,7 @@ hyprlock:
   - '%{_datadir}/hypr/hyprlock.conf'
   - '%{_sysconfdir}/pam.d/hyprlock'
   license: BSD-3-Clause
-  release: 3
+  release: 4
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1570,7 +1570,7 @@ hyprpaper:
   - '%{_bindir}/hyprpaper'
   - '%{_userunitdir}/hyprpaper.service'
   license: BSD-3-Clause
-  release: 3
+  release: 4
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1639,7 +1639,7 @@ hyprpolkitagent:
   - '%{_libexecdir}/hyprpolkitagent'
   - '%{_userunitdir}/hyprpolkitagent.service'
   license: BSD-3-Clause
-  release: 11
+  release: 12
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1673,7 +1673,7 @@ hyprpwcenter:
   - '%{_bindir}/hyprpwcenter'
   - '%{_datadir}/applications/hyprpwcenter.desktop'
   license: BSD-3-Clause
-  release: 27
+  release: 28
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1784,7 +1784,7 @@ hyprshutdown:
   - '%license LICENSE'
   - '%{_bindir}/hyprshutdown'
   license: BSD-3-Clause
-  release: 4
+  release: 5
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1863,7 +1863,7 @@ hyprsysteminfo:
   - '%{_bindir}/hyprsysteminfo'
   - '%{_datadir}/applications/hyprsysteminfo.desktop'
   license: BSD-3-Clause
-  release: 34
+  release: 35
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1909,7 +1909,7 @@ hyprtoolkit:
   - '%license LICENSE'
   - '%{_libdir}/libhyprtoolkit.so*'
   license: BSD-3-Clause
-  release: 1
+  release: 2
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -2286,7 +2286,7 @@ libdwarf-code:
     bundled_deps: []
   summary: Library to access DWARF debugging information
   url: https://github.com/davea42/libdwarf-code
-  version: 2.3.3
+  version: 2.3.4
 matugen:
   build:
     commands: []
@@ -2640,7 +2640,7 @@ quickshell:
   - '%{_datadir}/applications/org.quickshell.desktop'
   - '%{_datadir}/icons/hicolor/scalable/apps/org.quickshell.svg'
   license: LGPL-3.0-or-later
-  release: 2
+  release: 3
   requires: []
   rpm:
     no_debug_package: false
@@ -3013,7 +3013,7 @@ swaylock-plugin:
   - '%{_datadir}/zsh/site-functions/_swaylock-plugin'
   - '%{_mandir}/man1/swaylock-plugin.1*'
   license: MIT
-  release: 2
+  release: 1
   requires: []
   rpm:
     no_debug_package: false
@@ -3022,7 +3022,7 @@ swaylock-plugin:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
   summary: Swaylock fork that can use a Wayland client as lock screen background
   url: https://github.com/mstoeckl/swaylock-plugin
-  version: 1.8.7
+  version: 1.8.8
 SwayOSD:
   build:
     commands:
@@ -3182,7 +3182,7 @@ uwsm:
     bundled_deps: []
   summary: Universal Wayland Session Manager
   url: https://github.com/Vladimir-csp/uwsm
-  version: 0.27.2
+  version: 0.27.3
 Waybar:
   build:
     commands:
@@ -3440,7 +3440,7 @@ wlhc:
   - '%license LICENCE.md'
   - '%{_bindir}/wlhc'
   license: ISC
-  release: 5
+  release: 6
   requires: []
   rpm:
     no_debug_package: true
@@ -3547,7 +3547,7 @@ xdg-desktop-portal-hyprland:
   - '%{_libexecdir}/%{name}'
   - '%{_userunitdir}/%{name}.service'
   license: BSD-3-Clause
-  release: 4
+  release: 5
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'

@@ -7,7 +7,7 @@
 
 Name:           hare-wayland
 Version:        0^20261126gitfe6ad0e
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Wayland client bindings and protocol scanner for Hare
 License:        MPL-2.0
 URL:            https://git.sr.ht/~sircmpwn/hare-wayland
@@ -61,7 +61,7 @@ Development files for hare-wayland.
 %files devel
 
 %changelog
-* Wed Nov 25 2026 nett00n <copr@nett00n.org> - 0^20261126gitfe6ad0e-1
+* Wed Nov 25 2026 nett00n <copr@nett00n.org> - 0^20261126gitfe6ad0e-2
 
 - Do not crash when receiving event for deleted object
 - Hari produces this because we delete a wl_buffer when resizing it at

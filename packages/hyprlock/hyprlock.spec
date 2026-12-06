@@ -3,7 +3,7 @@
 
 Name:           hyprlock
 Version:        0.9.7
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        A gpu-accelerated screen lock for Hyprland
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprlock
@@ -62,6 +62,6 @@ Commit:            74efcdc96ee6d08480815064dab5112e0101eb1a
 %{_sysconfdir}/pam.d/hyprlock
 
 %changelog
-* Sun Nov 01 2026 nett00n <copr@nett00n.org> - 0.9.7-3
+* Sun Nov 01 2026 nett00n <copr@nett00n.org> - 0.9.7-4
 
 - VERSION: bump to 0.9.7

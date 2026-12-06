@@ -1,13 +1,13 @@
-%global upstream_commit_subject VERSION: bump to 0.7.0
-%global upstream_commits 95
+%global upstream_commit_subject VERSION: bump to 0.8.0
+%global upstream_commits 111
 
 Name:           hyprgraphics
-Version:        0.7.0
+Version:        0.8.0
 Release:        1%{?dist}
 Summary:        Small C++ library for graphics utilities across the Hypr ecosystem
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprgraphics
-Source0:        https://github.com/hyprwm/hyprgraphics/archive/refs/tags/v0.7.0.tar.gz#/hyprgraphics-0.7.0.tar.gz
+Source0:        https://github.com/hyprwm/hyprgraphics/archive/refs/tags/v0.8.0.tar.gz#/hyprgraphics-0.8.0.tar.gz
 
 BuildRequires:  cmake
 BuildRequires:  file-devel
@@ -38,8 +38,8 @@ Source repository: https://github.com/nett00n/hyprland-copr
 COPR repository:   https://copr.fedorainfracloud.org/coprs/nett00n/hyprland/
 
 Package info:
-Tag:               v0.7.0
-Commit:            7bc29738ea7f4cd0b658389b5a0480a191d5ba0e
+Tag:               v0.8.0
+Commit:            6ef287d2e389a0e3ad57e90c1fcfdc7fa26007fe
 
 %prep
 %autosetup -p1
@@ -67,6 +67,6 @@ Development files for hyprgraphics.
 %{_libdir}/pkgconfig/hyprgraphics.pc
 
 %changelog
-* Wed Nov 25 2026 nett00n <copr@nett00n.org> - 0.7.0-1
+* Sat Dec 05 2026 nett00n <copr@nett00n.org> - 0.8.0-1
 
-- VERSION: bump to 0.7.0
+- VERSION: bump to 0.8.0

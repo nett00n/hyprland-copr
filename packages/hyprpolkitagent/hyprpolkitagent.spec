@@ -3,7 +3,7 @@
 
 Name:           hyprpolkitagent
 Version:        0.2.0
-Release:        11%{?dist}
+Release:        12%{?dist}
 Summary:        A polkit authentication agent written with hyprtoolkit
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprpolkitagent
@@ -55,6 +55,6 @@ Commit:            0e4492994e211b9af9365f16a9fda35d32e106bb
 %{_userunitdir}/hyprpolkitagent.service
 
 %changelog
-* Wed Sep 09 2026 nett00n <copr@nett00n.org> - 0.2.0-11
+* Wed Sep 09 2026 nett00n <copr@nett00n.org> - 0.2.0-12
 
 - version: bump to 0.2.0

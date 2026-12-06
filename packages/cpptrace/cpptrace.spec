@@ -1,7 +1,9 @@
+%global upstream_commit_subject Bump to v1.0.4
+%global upstream_commits 1054
 
 Name:           cpptrace
 Version:        1.0.4
-Release:        42%{?dist}
+Release:        43%{?dist}
 Summary:        Simple, portable, and self-contained stacktrace library for C++11 and newer
 License:        MIT
 URL:            https://github.com/jeremy-rifkin/cpptrace
@@ -15,6 +17,7 @@ BuildRequires:  libzstd-devel
 BuildRequires:  ninja-build
 BuildRequires:  pkgconfig(libdwarf)
 BuildRequires:  pkgconfig(libunwind)
+
 
 
 
@@ -62,6 +65,6 @@ Development files for cpptrace.
 %{_libdir}/cmake/cpptrace/Findzstd.cmake
 
 %changelog
-* Thu Jul 24 2025 nett00n <copr@nett00n.org> - 1.0.4-42
+* Thu Jul 24 2025 nett00n <copr@nett00n.org> - 1.0.4-43
 
 - Bump to v1.0.4

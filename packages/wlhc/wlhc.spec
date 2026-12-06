@@ -4,7 +4,7 @@
 
 Name:           wlhc
 Version:        0.1.1
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Execute a command when the pointer touches a screen corner
 License:        ISC
 URL:            https://git.sr.ht/~whynothugo/wlhc
@@ -57,7 +57,7 @@ Development files for wlhc.
 %files devel
 
 %changelog
-* Sat May 30 2026 nett00n <copr@nett00n.org> - 0.1.1-5
+* Sat May 30 2026 nett00n <copr@nett00n.org> - 0.1.1-6
 
 - Version 0.1.1
 - -----BEGIN PGP SIGNATURE-----

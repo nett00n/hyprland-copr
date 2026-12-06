@@ -3,7 +3,7 @@
 
 Name:           hyprtoolkit
 Version:        0.7.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A modern C++ Wayland-native GUI toolkit
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprtoolkit
@@ -72,6 +72,6 @@ Development files for hyprtoolkit.
 %{_libdir}/pkgconfig/hyprtoolkit.pc
 
 %changelog
-* Wed Nov 25 2026 nett00n <copr@nett00n.org> - 0.7.0-1
+* Wed Nov 25 2026 nett00n <copr@nett00n.org> - 0.7.0-2
 
 - VERSION: bump to 0.7.0

@@ -1,12 +1,12 @@
 
 Name:           hare-xml
-Version:        0.25.2.0
-Release:        3%{?dist}
+Version:        0.26.3.0
+Release:        1%{?dist}
 Summary:        XML parser library for Hare
 BuildArch:      noarch
 License:        MPL-2.0
 URL:            https://git.sr.ht/~sircmpwn/hare-xml
-Source0:        https://git.sr.ht/~sircmpwn/hare-xml/archive/0.25.2.0.tar.gz#/hare-xml-0.25.2.0.tar.gz
+Source0:        https://git.sr.ht/~sircmpwn/hare-xml/archive/0.26.3.0.tar.gz#/hare-xml-0.26.3.0.tar.gz
 
 BuildRequires:  make
 
@@ -49,6 +49,6 @@ Development files for hare-xml.
 %files devel
 
 %changelog
-* Tue Dec 01 2026 nett00n <copr@nett00n.org> - 0.25.2.0-3
+* Sun Dec 06 2026 nett00n <copr@nett00n.org> - 0.26.3.0-1
 
-- Update to 0.25.2.0
+- Update to 0.26.3.0

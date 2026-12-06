@@ -1,12 +1,14 @@
 %global debug_package %{nil}
+%global upstream_commit_subject chore: Release 0.27.3
+%global upstream_commits 715
 
 Name:           uwsm
-Version:        0.27.2
+Version:        0.27.3
 Release:        1%{?dist}
 Summary:        Universal Wayland Session Manager
 License:        MIT
 URL:            https://github.com/Vladimir-csp/uwsm
-Source0:        https://github.com/Vladimir-csp/uwsm/archive/refs/tags/v0.27.2.tar.gz#/uwsm-0.27.2.tar.gz
+Source0:        https://github.com/Vladimir-csp/uwsm/archive/refs/tags/v0.27.3.tar.gz#/uwsm-0.27.3.tar.gz
 
 BuildRequires:  gcc-c++
 BuildRequires:  meson
@@ -37,8 +39,8 @@ Source repository: https://github.com/nett00n/hyprland-copr
 COPR repository:   https://copr.fedorainfracloud.org/coprs/nett00n/hyprland/
 
 Package info:
-Tag:               v0.27.2
-Commit:            05da94b3da620ebd41432eba5eac6c81354e30fa
+Tag:               v0.27.3
+Commit:            67eda20a4821b2351e0abe929480e9101e751aca
 
 %prep
 %autosetup -p1
@@ -84,7 +86,12 @@ Development files for uwsm.
 %files devel
 
 %changelog
-* Mon Nov 09 2026 nett00n <copr@nett00n.org> - 0.27.2-1
+* Fri Dec 04 2026 nett00n <copr@nett00n.org> - 0.27.3-1
 
-- chore: Release 0.27.2
-- fix: double-fork systemctl, fixes #229
+- chore: Release 0.27.3
+- fix(signal-handler): guard kmscon DRM master handling
+- fix(signal-handler): kmscon handling is needed in both kms and fb modes
+- fix(signal-handler): hide printf errors trying to write into closed descriptors when session is being terminated
+- fix(signal-handler): work around foreground request issues
+- fix(signal-handler): better info on forked systemctl
+- fix(env): logic bug when setting __LOAD_PROFILE__ (#232)

@@ -1,7 +1,9 @@
+%global upstream_commit_subject version: 0.3.2
+%global upstream_commits 868
 
 Name:           quickshell
 Version:        0.3.2
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Flexible QtQuick based desktop shell toolkit
 License:        LGPL-3.0-or-later
 URL:            https://git.outfoxxed.me/quickshell/quickshell.git
@@ -27,6 +29,7 @@ BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtdeclarative-private-devel
 BuildRequires:  qt6-qtshadertools-devel
 BuildRequires:  wayland-protocols-devel
+
 
 
 
@@ -71,7 +74,7 @@ Development files for quickshell.
 %files devel
 
 %changelog
-* Thu Oct 08 2026 nett00n <copr@nett00n.org> - 0.3.2-2
+* Thu Oct 08 2026 nett00n <copr@nett00n.org> - 0.3.2-3
 
 - -----BEGIN PGP SIGNATURE-----
 - iHUEABYKAB0WIQQBgf+JTzR/zOsGVxBMiKGF+4kwHgUCasdjrQAKCRBMiKGF+4kw

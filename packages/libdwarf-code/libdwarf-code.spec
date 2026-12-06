@@ -1,15 +1,18 @@
+%global upstream_commit_subject Fixing indents and removing trailing whitespace. modified:   src/bin/dwarfdump/print_rnglists.c modified:   src/lib/libdwarf/dwarf_elf_load_headers.c modified:   src/lib/libdwarf/dwarf_elf_rel_detector.c modified:   src/lib/libdwarf/dwarf_error.c modified:   src/lib/libdwarf/dwarf_error.h modified:   src/lib/libdwarf/dwarf_init_finish.c modified:   src/lib/libdwarf/dwarf_macro5.c modified:   src/lib/libdwarf/dwarf_util.c modified:   src/lib/libdwarf/dwarf_xu_index.c
+%global upstream_commits 5526
 
 Name:           libdwarf-code
-Version:        2.3.3
+Version:        2.3.4
 Release:        1%{?dist}
 Summary:        Library to access DWARF debugging information
 License:        LGPL 2.1
 URL:            https://github.com/davea42/libdwarf-code
-Source0:        https://github.com/davea42/libdwarf-code/archive/refs/tags/v2.3.3.tar.gz#/libdwarf-code-2.3.3.tar.gz
+Source0:        https://github.com/davea42/libdwarf-code/archive/refs/tags/v2.3.4.tar.gz#/libdwarf-code-2.3.4.tar.gz
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  ninja-build
+
 
 
 
@@ -27,8 +30,8 @@ Source repository: https://github.com/nett00n/hyprland-copr
 COPR repository:   https://copr.fedorainfracloud.org/coprs/nett00n/hyprland/
 
 Package info:
-Tag:               v2.3.3
-Commit:            1c267616a4c8dc46b3380f0be4296ff8767bdfbb
+Tag:               v2.3.4
+Commit:            9fe92456533379acb87f11ce6fe00ff9f7bfbe18
 
 %prep
 %autosetup -p1
@@ -70,22 +73,22 @@ Development files for libdwarf-code.
 %{_libdir}/pkgconfig/libdwarf.pc
 
 %changelog
-* Thu Sep 24 2026 nett00n <copr@nett00n.org> - 2.3.3-1
+* Fri Dec 04 2026 nett00n <copr@nett00n.org> - 2.3.4-1
 
-- Release=2.3.3
+- Release=2.3.4
 - -----BEGIN PGP SIGNATURE-----
-- iQJKBAABCgA0FiEENP8JYcUMx44Ucot6i1vmhXJeCPEFAmq1S6cWHGRhdmVhNDJA
-- bGludXhtYWlsLm9yZwAKCRCLW+aFcl4I8VqoD/9hbNLERhw26d0mE487kD/ZfP4D
-- cf6mylOHZpWpaLNI+Cq535z25lNJDyUnNK9EmV0xH1EI73rAidmTUy/HpYVgSysq
-- VVuZT+lC5B1dWVoRPSXh5fUM8pgp/1cLAx2tZxN8/NOVBOMw5cdCZ2v0dD12W4i9
-- 1/A7N+i++DfE++b5oELAxWmTIQuMiapmHiO8jYLuJ3qElXTFfmsdM4KOcmFZo2Z2
-- 7JDNfYY1xQG42/NPrgwkf2TrsF1Ne0iUFbu4TCnwHxmnkyL6NFy1sMDMRIMvsLmM
-- zRxXI7TDtB1OOrvL0s5TNVUHCEbAWKNp99rhlvhlRdIkv8YWimgGV4CTY+vggqI+
-- bXUlOeWmYymtfFTU00/rarWkbPC3LJQqKCqzVmpHoKXjhv02epz27hsfedKgdcyR
-- ntGvZqD7yuXZiuIZuLG2lULGlrYtfTH+iyrJQCFoytmQgkz5badebSmehTFvMTLa
-- 55geSji7585v9Qw0SY09zMcMuyLwH/bBsl1QAdEvDLLttHajy1mVgIFLSUzYSD2D
-- li2of+f78ki8qs7uY5U1MBtEJ6/Whx1Jb+l9TAPqSbGFxo85lSzId4ja4XTTjyUM
-- Us7wo/w8+ZTOgt71Bi+FoUfYt64mX2kjz5RSKDsnFlRcX7DUrwEX4PPdAZFvP/lJ
-- dWF852wC1bFAxVH4Nw==
-- =VgER
+- iQJKBAABCgA0FiEENP8JYcUMx44Ucot6i1vmhXJeCPEFAmsTUsYWHGRhdmVhNDJA
+- bGludXhtYWlsLm9yZwAKCRCLW+aFcl4I8Q8bD/9KdBQ9PyFZ5DYdN5lapn3yz3Y/
+- JTKpLb3dz/tx6krFzFsHs46EcYN/tWqRlS+Cfc3G5+mpz5IKn6vVYcak/1k+1YaL
+- V4QdxD0oDmgZjbwaTBJXKkTOC3vlRLdgqzeh3CcCSwk8d+7NLH/M/2yYPOCwja+n
+- CS2dQLfkZyjAE4m8ReajQr2eYwcVu9rZmmcmM17ZnSYO4Q01mtv1Xoz5lsjr5liM
+- 14AIIxE3jmPhDvTqoII4QfapKTsbnYrDeWDjETKff4Wh8Xl3+bMijhtZ0n0YnGZr
+- uqQ9QjU8+bJeqFOJJZ6GWDXP7mDgcqSHxzHS4eslTduvaUO3Cdb6GJtPBXsVAY4J
+- 1XaR33Rvk//2rmuIxeFT9dCVbkdYMx6gUFIsLBaUurGm4VW+AM9r133AOcIy3n99
+- W6eWPQUmFtaK+qhtfOLyOYndGtTSIRJiDemzxZtDj01FAXG0JG59Jz+CVU5hA9cW
+- U4HcJCYXnjIgmSTu9sFJYZNha7er33Brskv2Ddn7kz/rEcybEJFSEF6w6pawJT5k
+- S84bWR16GEFWypu9hP+12nsTSbVoeBqgUM+vIAcp3Ox9yOgezr7oTqod3uYLNmPg
+- SBzAGQ2N/wx3y+xCtJx4TYjCzvc84wkrNq1rZk8u7yQv12mb8KckYQ7oxdAljFnn
+- GbSFqr1XFiVBwww5sA==
+- =Q2iF
 - -----END PGP SIGNATURE-----
