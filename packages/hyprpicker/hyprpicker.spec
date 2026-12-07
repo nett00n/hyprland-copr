@@ -3,7 +3,7 @@
 
 Name:           hyprpicker
 Version:        0.4.8
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        A wlroots-compatible Wayland color picker that does not suck
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprpicker
@@ -55,6 +55,6 @@ Commit:            838147963f8c2a22b60a455b2ccc02b5aa4a7b98
 %{_mandir}/man1/hyprpicker.1.gz
 
 %changelog
-* Sun Nov 01 2026 nett00n <copr@nett00n.org> - 0.4.8-3
+* Sun Nov 01 2026 nett00n <copr@nett00n.org> - 0.4.8-4
 
 - VERSION: bump to 0.4.8

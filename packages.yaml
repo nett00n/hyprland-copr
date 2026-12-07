@@ -99,7 +99,7 @@ aquamarine:
   - '%license LICENSE'
   - '%{_libdir}/libaquamarine.so*'
   license: BSD-3-Clause
-  release: 2
+  release: 3
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -188,7 +188,7 @@ bare:
   - '%{_mandir}/man1/bare.1*'
   - '%{_mandir}/man5/bare.5*'
   license: MIT
-  release: 15
+  release: 17
   requires: []
   rpm:
     no_debug_package: false
@@ -1002,7 +1002,7 @@ hyprcursor:
   - '%{_bindir}/hyprcursor-util'
   - '%{_libdir}/libhyprcursor.so*'
   license: BSD-3-Clause
-  release: 2
+  release: 3
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1041,7 +1041,7 @@ hyprgraphics:
   - '%license LICENSE'
   - '%{_libdir}/libhyprgraphics.so*'
   license: BSD-3-Clause
-  release: 2
+  release: 3
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1075,7 +1075,7 @@ hypridle:
   - '%{_datadir}/hypr/hypridle.conf'
   - '%{_userunitdir}/hypridle.service'
   license: BSD-3-Clause
-  release: 17
+  release: 18
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1195,7 +1195,7 @@ Hyprland:
   license: BSD-3-Clause
   recommends:
   - uwsm
-  release: 6
+  release: 7
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1231,7 +1231,7 @@ hyprland-guiutils:
   - '%license LICENSE'
   - '%{_bindir}/hyprland-*'
   license: BSD-3-Clause
-  release: 23
+  release: 24
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1332,7 +1332,7 @@ hyprland-plugins:
   - '%{_prefix}/lib/libhyprbars.so'
   - '%{_prefix}/lib/libhyprfocus.so'
   license: BSD-3-Clause
-  release: 36
+  release: 38
   source:
     archives:
     - '%{url}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz'
@@ -1407,7 +1407,7 @@ hyprland-qt-support:
   - '%{_prefix}/lib/libhyprland-quick-style-impl.so'
   - '%{_prefix}/lib/libhyprland-quick-style.so'
   license: BSD-3-Clause
-  release: 17
+  release: 18
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1435,7 +1435,7 @@ hyprlang:
   - '%license LICENSE'
   - '%{_libdir}/libhyprlang.so*'
   license: BSD-3-Clause
-  release: 18
+  release: 19
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1481,7 +1481,7 @@ hyprlauncher:
   - '%license LICENSE'
   - '%{_bindir}/hyprlauncher'
   license: BSD-3-Clause
-  release: 8
+  release: 9
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1490,6 +1490,9 @@ hyprlauncher:
   version: 0.1.7
 hyprlock:
   build:
+    prep:
+    - sed -i -e '/^using namespace Hyprgraphics;$/d' -e '/<hyprgraphics\/color\/Color.hpp>/d' src/defines.hpp
+    - sed -i -e 's/const CTextResource::STextResourceData/const Hyprgraphics::CTextResource::STextResourceData/' -e 's/ASP<IAsyncResource>/ASP<Hyprgraphics::IAsyncResource>/' src/renderer/AsyncResourceManager.hpp
     system: cmake
   build_requires:
   - cmake
@@ -1523,7 +1526,7 @@ hyprlock:
   - '%{_datadir}/hypr/hyprlock.conf'
   - '%{_sysconfdir}/pam.d/hyprlock'
   license: BSD-3-Clause
-  release: 5
+  release: 6
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1571,7 +1574,7 @@ hyprpaper:
   - '%{_bindir}/hyprpaper'
   - '%{_userunitdir}/hyprpaper.service'
   license: BSD-3-Clause
-  release: 5
+  release: 6
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1604,7 +1607,7 @@ hyprpicker:
   - '%{_bindir}/hyprpicker'
   - '%{_mandir}/man1/hyprpicker.1.gz'
   license: BSD-3-Clause
-  release: 3
+  release: 4
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1640,7 +1643,7 @@ hyprpolkitagent:
   - '%{_libexecdir}/hyprpolkitagent'
   - '%{_userunitdir}/hyprpolkitagent.service'
   license: BSD-3-Clause
-  release: 13
+  release: 14
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1674,7 +1677,7 @@ hyprpwcenter:
   - '%{_bindir}/hyprpwcenter'
   - '%{_datadir}/applications/hyprpwcenter.desktop'
   license: BSD-3-Clause
-  release: 29
+  release: 30
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1715,7 +1718,7 @@ hyprqt6engine:
   - '%{_libdir}/qt6/plugins/platformthemes/libhyprqt6engine.so'
   - '%{_libdir}/qt6/plugins/styles/libhypr-style.so'
   license: BSD-3-Clause
-  release: 17
+  release: 18
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1785,7 +1788,7 @@ hyprshutdown:
   - '%license LICENSE'
   - '%{_bindir}/hyprshutdown'
   license: BSD-3-Clause
-  release: 6
+  release: 7
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1818,7 +1821,7 @@ hyprsunset:
   - '%{_bindir}/hyprsunset'
   - '%{_userunitdir}/hyprsunset.service'
   license: BSD-3-Clause
-  release: 19
+  release: 20
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1864,7 +1867,7 @@ hyprsysteminfo:
   - '%{_bindir}/hyprsysteminfo'
   - '%{_datadir}/applications/hyprsysteminfo.desktop'
   license: BSD-3-Clause
-  release: 36
+  release: 37
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1910,13 +1913,13 @@ hyprtoolkit:
   - '%license LICENSE'
   - '%{_libdir}/libhyprtoolkit.so*'
   license: BSD-3-Clause
-  release: 3
+  release: 1
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
   summary: A modern C++ Wayland-native GUI toolkit
   url: https://github.com/hyprwm/hyprtoolkit
-  version: 0.7.0
+  version: 0.8.0
 hyprutils:
   build:
     system: cmake
@@ -1942,7 +1945,7 @@ hyprutils:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
   summary: Small C++ library for utilities used across the Hypr ecosystem
   url: https://github.com/hyprwm/hyprutils
-  version: 0.14.4
+  version: 0.14.5
 hyprwayland-scanner:
   build:
     system: cmake
@@ -1993,7 +1996,7 @@ hyprwire:
   - '%{_bindir}/hyprwire-scanner'
   - '%{_libdir}/libhyprwire.so*'
   license: BSD-3-Clause
-  release: 18
+  release: 19
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -3549,7 +3552,7 @@ xdg-desktop-portal-hyprland:
   - '%{_libexecdir}/%{name}'
   - '%{_userunitdir}/%{name}.service'
   license: BSD-3-Clause
-  release: 6
+  release: 7
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'

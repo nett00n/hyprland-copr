@@ -29,6 +29,7 @@ Feel free to reuse automation from this repository for your own copr-projects
 Fixed Packages:
 
 - hyprgraphics - 0.8.0 needs giflib at build time (added `giflib-devel`), builds again
+- hyprlock - 0.9.7 builds against hyprgraphics 0.8.0 again (backported upstream's removal of `using namespace Hyprgraphics`, which made `CImage` ambiguous)
 - wlhc - builds against hare-ev 0.26.3 again (handles the new error from `ev::timer_configure`)
 
 A package whose rebuild breaks a package depending on it is no longer published to Copr until the dependent builds again, so a dependency update can't leave users with an unbuildable set.

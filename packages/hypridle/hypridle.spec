@@ -3,7 +3,7 @@
 
 Name:           hypridle
 Version:        0.1.8
-Release:        17%{?dist}
+Release:        18%{?dist}
 Summary:        An idle management daemon for Hyprland
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hypridle
@@ -54,6 +54,6 @@ Commit:            e5c01af0842bd66617f7004568df9406111d6e80
 %{_userunitdir}/hypridle.service
 
 %changelog
-* Sun Jul 26 2026 nett00n <copr@nett00n.org> - 0.1.8-17
+* Sun Jul 26 2026 nett00n <copr@nett00n.org> - 0.1.8-18
 
 - version: bump to 0.1.8

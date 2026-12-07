@@ -1,13 +1,13 @@
-%global upstream_commit_subject VERSION: bump to 0.7.0
-%global upstream_commits 367
+%global upstream_commit_subject VERSION: bump to 0.8.0
+%global upstream_commits 519
 
 Name:           hyprtoolkit
-Version:        0.7.0
-Release:        3%{?dist}
+Version:        0.8.0
+Release:        1%{?dist}
 Summary:        A modern C++ Wayland-native GUI toolkit
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprtoolkit
-Source0:        https://github.com/hyprwm/hyprtoolkit/archive/refs/tags/v0.7.0.tar.gz#/hyprtoolkit-0.7.0.tar.gz
+Source0:        https://github.com/hyprwm/hyprtoolkit/archive/refs/tags/v0.8.0.tar.gz#/hyprtoolkit-0.8.0.tar.gz
 
 BuildRequires:  abseil-cpp-devel
 BuildRequires:  aquamarine-devel
@@ -43,8 +43,8 @@ Source repository: https://github.com/nett00n/hyprland-copr
 COPR repository:   https://copr.fedorainfracloud.org/coprs/nett00n/hyprland/
 
 Package info:
-Tag:               v0.7.0
-Commit:            fd4804db55f70363334a2d523fcb55df9ae7585b
+Tag:               v0.8.0
+Commit:            954ad520a378e50827e342ca25c7b5230cfe40e4
 
 %prep
 %autosetup -p1
@@ -72,6 +72,6 @@ Development files for hyprtoolkit.
 %{_libdir}/pkgconfig/hyprtoolkit.pc
 
 %changelog
-* Wed Nov 25 2026 nett00n <copr@nett00n.org> - 0.7.0-3
+* Sun Dec 06 2026 nett00n <copr@nett00n.org> - 0.8.0-1
 
-- VERSION: bump to 0.7.0
+- VERSION: bump to 0.8.0
