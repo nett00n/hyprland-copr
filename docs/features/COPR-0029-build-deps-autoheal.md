@@ -28,6 +28,10 @@ and `make update-daily`.
 - meson `Dependency "X" not found, tried pkgconfig`.
 - CMake "Could not find a package configuration file provided by X" and "By not
   providing FindX.cmake" (CMake config packages).
+- CMake `Could NOT find X (missing: …)` from `find_package(X REQUIRED)` through one of
+  CMake's own `FindX.cmake` modules (`FindPackageHandleStandardArgs`), for example
+  `Could NOT find GIF (missing: GIF_LIBRARY GIF_INCLUDE_DIR)`. The name is the module
+  name (`GIF`), which is usually not the Fedora package name.
 
 Everything else (missing binaries, libraries, macros, vendoring, source errors) is left
 failed as before. The two file-list cases below are healed as well.
@@ -47,7 +51,17 @@ failed as before. The two file-list cases below are healed as well.
    counts as "no provider" and the failure stays visible instead of looping. An existing
    bare `pkgconfig(X)` entry is upgraded in place to the constrained one. `cmake(X)`
    entries never carry a constraint.
-3. **No provider** found: nothing is changed and the build stays failed. A dependency is
+3. **CMake built-in Find module** (only for the `Could NOT find X` trigger; for it the
+   order is step 1, then this step, then the `cmake(X)` / `pkgconfig(x)` lookups). The module name is mapped
+   through a small table of stock CMake modules whose Fedora package is not named after
+   them (`GIF` → `giflib-devel`, `JPEG` → `libjpeg-turbo-devel`, `PNG` → `libpng-devel`,
+   `ZLIB` → `zlib-ng-compat-devel`, `Freetype` → `freetype-devel`, `LibXml2` →
+   `libxml2-devel`, `CURL` → `libcurl-devel`, `BZip2` → `bzip2-devel`, `OpenSSL` →
+   `openssl-devel`). The mapped package must still be confirmed by `dnf repoquery
+   --whatprovides` for the target release before it is added. A module not in the table
+   falls back to `cmake(X)`, then `pkgconfig(x)` and `pkgconfig(libx)` (lowercased), each
+   confirmed the same way.
+4. **No provider** found: nothing is changed and the build stays failed. A dependency is
    never guessed.
 
 **File lists** (`files:` and `devel.files:` — the only two lists the spec has). rpmbuild
@@ -114,7 +128,11 @@ lists these rows in an "Autohealed" section. The daily update commits the edited
   package with the version constraint stripped (`_strip_constraint`); CMake
   config-package issues carry method `cmake`; `_suggest_providers` handles `cmake`;
   `_dnf_whatprovides` takes `extra_args` and ends `--qf` in an explicit `\n`.
-- `scripts/lib/deps_autoheal.py`: `autoheal_enabled()`, `max_cycles()`,
+- `scripts/lib/log_analysis.py` also: a `Could NOT find X` rule (method `cmake-find`);
+  the module name is on that line, the `Error at ...FindPackageHandleStandardArgs`
+  header is on the one before.
+- `scripts/lib/deps_autoheal.py`: `CMAKE_FIND_MODULE_PACKAGES` (the table of step 3) and
+  `resolve_dep()`'s `cmake-find` branch; `autoheal_enabled()`, `max_cycles()`,
   `missing_build_deps()`, `resolve_dep()`, `apply_fixes()` (reads with PyYAML, writes
   with `write_yaml_file` like `update_package_releases()`; appends then sorts
   `build_requires`; never removes) and `heal_loop()`, which each cycle combines the
@@ -135,6 +153,11 @@ lists these rows in an "Autohealed" section. The daily update commits the edited
   container only when set (unset means the defaults: on, 10).
 
 ## Quirks & Decisions
+
+- Quirk: `Threads`, `PkgConfig`, `OpenGL` and `Python3` also report `Could NOT find`
+  but are provided by the toolchain or by their own `BuildRequires`; they are not in the
+  table and fall through to the Fedora lookup, which simply finds no useful provider.
+  Proposed: leave them; a wrong guess here is worse than a visible failure.
 
 - The existing `preflight_autoheal()` in `full-cycle.py` (missing mirrors and checksums)
   is a separate, earlier mechanism; both share the "autoheal" name, not code.

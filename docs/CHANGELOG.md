@@ -19,6 +19,17 @@ in `docs/CONTRIBUTING.md` "Changelog".
 History before this file's introduction (2026-08-02) is not backfilled - see
 `git log`.
 
+## 2026-12-06
+
+- COPR-0007: a dependency whose rebuild made a dependent fail mock (`forced (dep rebuilt: X)`) is held back from Copr, with its dependents, until the dependent builds again (`held: dependent D failed mock after X rebuild`).
+- COPR-0028: `make last-build` prints a `likely cause:` line under a failure when the logs show a missing BuildRequires, an API change in a rebuilt dependency or an outdated `files:` list (patterns in COPR-0009).
+- COPR-0029: autoheal also fixes `Could NOT find X (missing: ...)` from CMake's built-in Find modules (`find_package(GIF REQUIRED)` -> `giflib-devel`).
+
+## 2026-11-30
+
+- COPR-0011: `check-image` rejects a toolbox image built from an older `Containerfile`/`docker/mock-group.sh` (content-hash label `copr.containerfile-sha`, stamped by `container-build`), so a Containerfile fix is no longer silently skipped by a stale image; images without the label need one `make container-build`.
+- COPR-0011: toolbox image installs `python3-devel` so `make install-dev` can compile `zstandard` (rpmlint dependency, no cp315 wheel) on the Python 3.15 base; run `make container-build` to pick it up.
+
 ## 2026-11-26
 
 - COPR-0010: `make lint` is ruff-only plus rpmlint/yamllint -- `lint-flake`, `lint-mypy`, `.flake8`, `mypy.ini` and the flake8/mypy dev requirements are gone; `lint-ruff` now also checks `tests/` (cleaned ~50 unused imports/locals, dropped assertion-free tests); removed dead `declared_deps()` and unused params of `_source_commit()`/`generate_spec()`/`collect_issues()`.

@@ -50,6 +50,8 @@ A package that reruns because a dependency was rebuilt this run gets reason
 (`force_run` / `FORCE_REBUILD`). Every rebuilt dependency is named. One whose row for
 the stage in question is still `cached*` (it reran at a later stage) is tagged with the
 stage that actually reran, e.g. `forced (dep rebuilt: hyprutils [srpm])` (#BUG-0113).
+If such a forced build then fails mock, the rebuilt dependency's Copr submission is held
+back ([COPR-0007](COPR-0007-copr-submission.md), "Dependency regressions").
 
 | Stage | What it does |
 | --- | --- |

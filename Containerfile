@@ -17,6 +17,7 @@ RUN dnf install -y -q \
     git \
     golang \
     mock \
+    python3-devel \
     python3-pip \
     python3-pyyaml \
     python3-virtualenv \

@@ -1867,6 +1867,77 @@ class TestDevToolingPrerequisite:
         assert "pytest tests/" not in stdout
 
 
+class TestStaleImageGuard:
+    """#COPR-0011: check-image rejects an image built from an older Containerfile.
+
+    Regression: Containerfile gained python3-devel, but `make update-daily` kept
+    reusing the pre-existing rpm-toolbox image because check-image only asked
+    "does an image exist?", so install-dev died building zstandard.
+    """
+
+    @staticmethod
+    def _sha() -> str:
+        import hashlib
+
+        data = (ROOT / "Containerfile").read_bytes() + (
+            ROOT / "docker" / "mock-group.sh"
+        ).read_bytes()
+        return hashlib.sha256(data).hexdigest()[:16]
+
+    @staticmethod
+    def _fake_runtime(tmp_path, label: str, exists: bool = True) -> Path:
+        fake = tmp_path / "fake-runtime"
+        body = "exit 1" if not exists else f"printf '%s\\n' '{label}'"
+        fake.write_text(f"#!/bin/sh\n{body}\n")
+        fake.chmod(0o755)
+        return fake
+
+    def _check_image(self, runtime: Path):
+        return subprocess.run(
+            ["make", "check-image", f"CONTAINER_RUNTIME={runtime}"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+
+    def test_container_build_stamps_label(self):
+        result = subprocess.run(
+            ["make", "-n", "container-build"], cwd=ROOT, capture_output=True, text=True
+        )
+        assert result.returncode == 0
+        assert f"--label copr.containerfile-sha={self._sha()}" in result.stdout
+
+    def test_matching_label_passes(self, tmp_path):
+        result = self._check_image(self._fake_runtime(tmp_path, self._sha()))
+        assert result.returncode == 0
+
+    def test_different_label_is_stale(self, tmp_path):
+        result = self._check_image(self._fake_runtime(tmp_path, "0123456789abcdef"))
+        assert result.returncode != 0
+        assert "stale" in result.stdout
+        assert "make container-build" in result.stdout
+
+    def test_missing_label_is_stale(self, tmp_path):
+        """Images built before the label existed have none."""
+        result = self._check_image(self._fake_runtime(tmp_path, ""))
+        assert result.returncode != 0
+        assert "stale" in result.stdout
+
+    def test_missing_image_keeps_not_found_message(self, tmp_path):
+        result = self._check_image(self._fake_runtime(tmp_path, "", exists=False))
+        assert result.returncode != 0
+        assert "Container image not found" in result.stdout
+
+    def test_no_container_is_noop(self):
+        result = subprocess.run(
+            ["make", "check-image", "NO_CONTAINER=1"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        assert result.returncode == 0
+
+
 class TestInfoTargets:
     """Test informational make targets."""
 

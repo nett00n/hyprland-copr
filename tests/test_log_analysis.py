@@ -1,12 +1,15 @@
 """Unit tests for scripts/lib/log_analysis.py"""
 
 import sys
+
+import pytest
 from pathlib import Path
 from unittest.mock import patch, Mock
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 
 from lib.log_analysis import (
+    likely_cause,
     analyze_srpm_log,
     analyze_mock_log,
     analyze_mock_build_log,
@@ -314,6 +317,21 @@ class TestAnalyzeMockBuildLog:
         assert len(issues) == 1
         assert issues[0][3] == "hyprtoolkit"
         assert issues[0][2] == 'missing pkgconfig package: "hyprtoolkit"'
+
+    @pytest.mark.parametrize("version_text", ["", " (found version \"1.2\")"])
+    def test_cmake_builtin_find_module(self, tmp_path, version_text):
+        log = tmp_path / "21-mock-build.log"
+        log.write_text(
+            "CMake Error at /usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:290 (message):\n"
+            f"  Could NOT find GIF (missing: GIF_LIBRARY GIF_INCLUDE_DIR){version_text}\n"
+        )
+        issues = analyze_mock_build_log(log)
+        assert [(i[3], i[4]) for i in issues] == [("GIF", "cmake-find")]
+
+    def test_cmake_optional_find_note_is_ignored(self, tmp_path):
+        log = tmp_path / "21-mock-build.log"
+        log.write_text("-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE)\n")
+        assert analyze_mock_build_log(log) == []
 
     def test_cmake_find_package_by_name_is_cmake_method(self, tmp_path):
         log_file = tmp_path / "21-mock-build.log"
@@ -1461,3 +1479,58 @@ class TestFileListLogHelpers:
         log = tmp_path / "21-mock-build.log"
         log.write_text("nothing to see\n")
         assert unpackaged_files(log) == []
+
+
+class TestLikelyCause:
+    """#COPR-0009 / #COPR-0028: one human hint from analyzer messages + stage reason."""
+
+    @pytest.mark.parametrize(
+        "msg",
+        [
+            'missing CMake module package: "GIF"',
+            'missing pkgconfig package: "libfoo"',
+            'missing CMake package: "glslang"',
+            'missing dependency: "upower-glib" (tried pkgconfig)',
+        ],
+    )
+    def test_missing_dependency_names_it(self, msg):
+        hint = likely_cause([msg], "hash-mismatch")
+        assert hint.startswith("missing BuildRequires for ")
+        assert "build_requires" in hint
+
+    def test_missing_dependency_is_named(self):
+        assert "GIF" in likely_cause(['missing CMake module package: "GIF"'], "")
+
+    def test_compile_error_in_dep_forced_build_names_every_dep(self):
+        hint = likely_cause(
+            ["compilation error (line 405): Cannot ignore error here"],
+            "forced (dep rebuilt: hare-ev, hare-wayland)",
+        )
+        assert "API change" in hint and "hare-ev" in hint and "hare-wayland" in hint
+
+    def test_forced_reason_stage_suffix_is_stripped(self):
+        hint = likely_cause(
+            ["compilation error (line 1): x"], "forced (dep rebuilt: hare-ev [srpm])"
+        )
+        assert "hare-ev" in hint and "[srpm]" not in hint
+
+    def test_compile_error_without_dep_force_has_no_hint(self):
+        assert likely_cause(["compilation error (line 1): x"], "version bump") == ""
+
+    def test_failed_during_build_with_compiler_error_counts(self):
+        hint = likely_cause(
+            ["failed during build (%build) — main.ha:433:28: error: Cannot ignore error here"],
+            "forced (dep rebuilt: hare-ev)",
+        )
+        assert "hare-ev" in hint
+
+    def test_declared_file_not_produced(self):
+        hint = likely_cause(
+            ['file declared in packages.yaml but not found after build: "/usr/bin/x" — ...'],
+            "",
+        )
+        assert "files:" in hint
+
+    def test_unrecognised_has_no_hint(self):
+        assert likely_cause(["something odd"], "") == ""
+        assert likely_cause([], "") == ""

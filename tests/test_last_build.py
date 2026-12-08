@@ -155,6 +155,36 @@ class TestFailureExcerpt:
         assert link == "logs/x.log"
 
 
+class TestLikelyCauseLine:
+    def test_render_adds_hint_for_dep_forced_compile_error(self, tmp_path):
+        log = tmp_path / "21-mock-build.log"
+        log.write_text("main.ha:433:28: error: Cannot ignore error here\n")
+        r = _run(T44, 1_000_000, exit_state="failed")
+        _stage(
+            "wlhc", "mock", T44, r, "failed",
+            reason="forced (dep rebuilt: hare-ev)", log=str(log),
+        )
+        out = lb.render(12, None, None, "text")
+        assert "likely cause: likely API change in dependency hare-ev" in out
+
+    def test_cached_prior_failed_row_still_names_the_dependency(self, tmp_path):
+        log = tmp_path / "21-mock-build.log"
+        log.write_text("main.ha:433:28: error: Cannot ignore error here\n")
+        r1 = _run(T44, 1_000_000, exit_state="failed")
+        _stage("wlhc", "mock", T44, r1, "failed", reason="forced (dep rebuilt: hare-ev)", log=str(log))
+        r2 = _run(T44, 1_100_000, exit_state="failed")
+        _stage("wlhc", "mock", T44, r2, "failed", reason="prior-failed", log=str(log))
+        out = lb.render(48, None, None, "text")
+        assert "likely API change in dependency hare-ev" in out
+
+    def test_render_has_no_hint_line_when_unrecognised(self, tmp_path):
+        log = tmp_path / "20-mock.log"
+        log.write_text("ERROR: kaboom\n")
+        r = _run(T44, 1_000_000, exit_state="failed")
+        _stage("foo", "mock", T44, r, "failed", reason="prior-failed", log=str(log))
+        assert "likely cause:" not in lb.render(12, None, None, "text")
+
+
 class TestRender:
     def _setup(self, tmp_path):
         log = tmp_path / "20-mock.log"

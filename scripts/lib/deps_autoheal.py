@@ -26,7 +26,20 @@ from lib.yaml_utils import load_packages_yaml, write_yaml_file
 
 DEFAULT_MAX_CYCLES = 10
 # Log-analysis methods that map to a BuildRequires entry we can verify with dnf.
-_HEALABLE_METHODS = ("pkgconfig", "cmake")
+_HEALABLE_METHODS = ("pkgconfig", "cmake", "cmake-find")
+# CMake's own FindX.cmake modules (`Could NOT find X`) whose Fedora devel package is not
+# named after the module; each is still confirmed with dnf. #COPR-0029
+CMAKE_FIND_MODULE_PACKAGES = {
+    "GIF": "giflib-devel",
+    "JPEG": "libjpeg-turbo-devel",
+    "PNG": "libpng-devel",
+    "ZLIB": "zlib-ng-compat-devel",
+    "Freetype": "freetype-devel",
+    "LibXml2": "libxml2-devel",
+    "CURL": "libcurl-devel",
+    "BZip2": "bzip2-devel",
+    "OpenSSL": "openssl-devel",
+}
 # "   - sdbus-c++>=2.0.0" in CMake's "required packages were not found" list.
 _CONSTRAINT_RE = r"^\s*-\s+{name}\s*(>=|<=|=|>|<)\s*([^\s,;]+)"
 
@@ -34,7 +47,7 @@ _CONSTRAINT_RE = r"^\s*-\s+{name}\s*(>=|<=|=|>|<)\s*([^\s,;]+)"
 @dataclass(frozen=True)
 class MissingDep:
     """A dependency the build asked for: `name` as the log spells it, `method`
-    "pkgconfig" or "cmake", and `constraint` the version bound the log asked for
+    "pkgconfig", "cmake" or "cmake-find" (a CMake built-in module), and `constraint` the version bound the log asked for
     (">= 2.0.0"), "" when there is none."""
 
     name: str
@@ -121,6 +134,8 @@ def resolve_dep(
     for name, meta in all_packages.items():
         if name.lower() == wanted and name != pkg and "devel" in (meta or {}):
             return Fix(dep, f"{name}-devel", name)
+    if dep.method == "cmake-find":
+        return _resolve_cmake_find(dep, fedora_version)
     # The constraint stays in the entry and in the lookup: a release whose newest
     # provider is too old has no provider, instead of installing a useless one.
     entry = f"{dep.method}({dep.name})" + (
@@ -128,6 +143,24 @@ def resolve_dep(
     )
     if _whatprovides(entry, fedora_version):
         return Fix(dep, entry, None)
+    return None
+
+
+def _resolve_cmake_find(dep: MissingDep, fedora_version: str) -> Fix | None:
+    """A CMake built-in Find module: the table's package, else cmake(X) / pkgconfig(x)
+    / pkgconfig(libx), each only when dnf confirms a provider. #COPR-0029"""
+    mapped = CMAKE_FIND_MODULE_PACKAGES.get(dep.name)
+    candidates = [mapped] if mapped else []
+    low = dep.name.lower()
+    candidates += [
+        f"cmake({dep.name})",
+        f"cmake({low})",
+        f"pkgconfig({low})",
+        f"pkgconfig(lib{low})",
+    ]
+    for entry in dict.fromkeys(candidates):
+        if _whatprovides(entry, fedora_version):
+            return Fix(dep, entry, None)
     return None
 
 

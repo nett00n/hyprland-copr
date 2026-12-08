@@ -101,6 +101,19 @@ class TestMissingBuildDeps:
         )
         assert missing_build_deps(log) == [MissingDep("glslang", "cmake")]
 
+    def test_cmake_builtin_find_module_is_cmake_find_method(self, tmp_path):
+        log = _log(
+            tmp_path,
+            "CMake Error at /usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:290 (message):\n"
+            "  Could NOT find GIF (missing: GIF_LIBRARY GIF_INCLUDE_DIR)\n"
+            "Call Stack (most recent call first):\n",
+        )
+        assert missing_build_deps(log) == [MissingDep("GIF", "cmake-find")]
+
+    def test_optional_find_module_note_is_not_healable(self, tmp_path):
+        log = _log(tmp_path, "-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE)\n")
+        assert missing_build_deps(log) == []
+
     def test_meson_pkgconfig_dependency(self, tmp_path):
         log = _log(
             tmp_path,
@@ -154,6 +167,52 @@ class TestResolveDep:
             fix = resolve_dep(MissingDep("glslang", "cmake"), "Hyprland", packages, "44")
         assert fix is not None and fix.build_requires == "cmake(glslang)"
         assert wp.call_args.args[0] == "cmake(glslang)"
+
+    def test_cmake_find_module_uses_the_table_and_confirms_with_dnf(
+        self, packages_yaml
+    ):
+        packages = yaml.safe_load(packages_yaml.read_text())
+        with patch.object(
+            deps_autoheal, "_whatprovides", return_value=["giflib-devel"]
+        ) as wp:
+            fix = resolve_dep(MissingDep("GIF", "cmake-find"), "Hyprland", packages, "44")
+        assert fix == Fix(MissingDep("GIF", "cmake-find"), "giflib-devel", None)
+        assert wp.call_args.args == ("giflib-devel", "44")
+
+    def test_cmake_find_module_table_entry_without_provider_is_not_guessed(
+        self, packages_yaml
+    ):
+        packages = yaml.safe_load(packages_yaml.read_text())
+        with patch.object(deps_autoheal, "_whatprovides", return_value=[]):
+            assert (
+                resolve_dep(MissingDep("GIF", "cmake-find"), "Hyprland", packages, "44")
+                is None
+            )
+
+    def test_cmake_find_module_outside_the_table_tries_cmake_then_pkgconfig(
+        self, packages_yaml
+    ):
+        packages = yaml.safe_load(packages_yaml.read_text())
+        answers = {"pkgconfig(lcms2)": ["lcms2-devel"]}
+        with patch.object(
+            deps_autoheal, "_whatprovides", side_effect=lambda q, v: answers.get(q, [])
+        ) as wp:
+            fix = resolve_dep(MissingDep("LCMS2", "cmake-find"), "Hyprland", packages, "44")
+        assert fix is not None and fix.build_requires == "pkgconfig(lcms2)"
+        assert [c.args[0] for c in wp.call_args_list] == [
+            "cmake(LCMS2)",
+            "cmake(lcms2)",
+            "pkgconfig(lcms2)",
+        ]
+
+    def test_cmake_find_module_matching_a_local_package_wins(self, packages_yaml):
+        packages = yaml.safe_load(packages_yaml.read_text())
+        with patch.object(deps_autoheal, "_whatprovides") as wp:
+            fix = resolve_dep(
+                MissingDep("hyprtoolkit", "cmake-find"), "Hyprland", packages, "44"
+            )
+        assert fix is not None and fix.build_requires == "hyprtoolkit-devel"
+        wp.assert_not_called()
 
     def test_constraint_is_kept_and_checked_against_the_provider(self, packages_yaml):
         packages = yaml.safe_load(packages_yaml.read_text())

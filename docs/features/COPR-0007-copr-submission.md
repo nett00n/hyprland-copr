@@ -22,6 +22,17 @@ nothing submitted. `REQUIRE_CHROOT_COVERAGE=true` additionally blocks the whole
 submission on any gap; `ALLOW_EMPTY_COPR_SUBMISSION=true` opts out of the blackout
 failure for a deliberate no-op run.
 
+**Dependency regressions are held too.** When a dependent D fails mock on a build that
+was forced by a rebuilt dependency (`reason` `forced (dep rebuilt: X, …)`, see
+[COPR-0002](COPR-0002-full-build-pipeline.md)), publishing X would ship a dependency D can
+no longer build against. X, and X's transitive dependents, are held back like any other
+blocked package, with `reason` `held: dependent D failed mock after X rebuild`. The hold
+is derived from `stage_history`, not remembered separately: it lasts while D's mock is
+still failed and a failed `mock` row since D's last success named X — so it survives the
+cached `prior-failed` rows of later nights and ends by itself the night D's mock passes
+(for example after a `build.prep` fix). There is no override. A held package is never
+a mock failure itself, so the next run re-evaluates it from scratch.
+
 Submission visits packages in dependency order (`lib.deps`'s topological sort,
 via `prepare_stage()`), not `packages.yaml`'s alphabetical order — a package that
 itself depends on another package resubmitted this same run is chained behind it
@@ -86,6 +97,10 @@ outcome, not just the skip-gate reasons above (#BUG-0107).
 
 ## Implementation
 
+- `lib/copr.py`: `dep_regression_holds()` maps each held package to its reason; merged next to
+  `copr_blocked_packages()` in `full-cycle.py` and next to the `ineligible` gate in
+  `stage-copr.py` (all `local_chroots()` targets, since the matrix spans them).
+
 - `scripts/stage-copr.py`, `scripts/copr-wait.py`, `scripts/lib/copr.py`
   (`ineligible_packages()`/`block_transitive_dependents()`/`blackout_chroots()`/
   `poll_copr_status()`/`resolve_batch_chain()`), `scripts/lib/deps.py`
@@ -96,6 +111,10 @@ outcome, not just the skip-gate reasons above (#BUG-0107).
 - Requires `copr-cli` configured with `~/.config/copr`.
 
 ## Quirks & Decisions
+
+- Quirk: a dependent that was already broken for an unrelated reason still holds a
+  dependency whose bump forced its rebuild — the history cannot tell the two apart.
+  Proposed: accept; D must be fixed or dropped before X publishes.
 
 - Decision (#BUG-0039): async submission is kept as-is (making it synchronous would
   serialize dozens of independent Copr builds behind each other); instead

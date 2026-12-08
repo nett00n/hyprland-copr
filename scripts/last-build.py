@@ -20,12 +20,14 @@ from pathlib import Path
 from typing import Any
 
 from lib import build_db
+from lib.copr import dep_forced_names
 from lib.log_analysis import (
     analyze_copr_log,
     analyze_mock_build_log,
     analyze_mock_log,
     analyze_mock_root_log,
     analyze_srpm_log,
+    likely_cause,
 )
 from lib.paths import ROOT
 
@@ -194,6 +196,15 @@ def render(hours: int, package: str | None, target: str | None, fmt: str) -> str
         )
         excerpt, link = failure_excerpt(r)
         out.extend(f"    {line}" for line in excerpt)
+        reason = str(r["reason"] or "")
+        if r["stage"] == "mock" and "dep rebuilt:" not in reason:
+            # A cached `prior-failed` row hides why the build first failed.
+            deps = sorted(dep_forced_names(r["package"], r["target"]))
+            if deps:
+                reason = f"forced (dep rebuilt: {', '.join(deps)})"
+        cause = likely_cause(excerpt, reason)
+        if cause:
+            out.append(f"\n  likely cause: {cause}")
         path = link.rsplit(":", 1)[0] if link.rsplit(":", 1)[-1].isdigit() else link
         out.append(f"\n  log: [{link}]({path})" if md else f"\n  log: {link}")
     return "\n".join(out) + "\n"

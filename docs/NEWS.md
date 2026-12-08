@@ -5,6 +5,16 @@ packages and which Fedora versions are built. Changes to the automation itself g
 `docs/CHANGELOG.md`. Newest first, dated `## YYYY-MM-DD` entries, one short paragraph each.
 README shows the most recent entries - see `scripts/lib/readme_content.py:get_recent_news()`.
 
+## 2026-12-06
+
+Fixed Packages:
+
+- hyprgraphics - 0.8.0 needs giflib at build time (added `giflib-devel`), builds again
+- hyprlock - 0.9.7 builds against hyprgraphics 0.8.0 again (backported upstream's removal of `using namespace Hyprgraphics`, which made `CImage` ambiguous)
+- wlhc - builds against hare-ev 0.26.3 again (handles the new error from `ev::timer_configure`)
+
+A package whose rebuild breaks a package depending on it is no longer published to Copr until the dependent builds again, so a dependency update can't leave users with an unbuildable set.
+
 ## 2026-11-26
 
 Added Packages:

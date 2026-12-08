@@ -19,9 +19,19 @@ At the end of a `full-cycle` run, `finalize_report()` also prints that analysis 
 for every package whose `srpm` or `mock` stage failed (and, in synchronous Copr mode,
 whose `copr` stage failed), each header carrying the package's NVR.
 
+`likely_cause(messages, reason)` turns analyzer messages plus a stage `reason` into one
+human hint, used by [COPR-0028](COPR-0028-last-build-stats.md); it never calls `dnf` and
+returns `""` when nothing matches:
+
+| Messages contain | `reason` | Hint |
+| --- | --- | --- |
+| `missing … package/dependency: "X"` | any | missing BuildRequires for X — add it to `build_requires` (autoheal found no provider) |
+| `compilation error` or `failed during build` with a compiler error | `forced (dep rebuilt: X, …)` | likely API change in dependency X, …: fix with `build.prep` or wait for upstream |
+| `file declared in packages.yaml but not found` | any | `files:` list out of date — remove the entry |
+
 ## Implementation
 
-- `lib/log_analysis.py` (regex-driven rule set), `scripts/pkg-log-analysis.py`
+- `lib/log_analysis.py` (regex-driven rule set; `likely_cause()`), `scripts/pkg-log-analysis.py`
   (multi-package CLI, also run automatically by `update-daily` after `readme`).
 - `lib.log_analysis.report_srpm_failures()`/`report_mock_failures()`/`report_copr_failures()`,
   called from `scripts/full-cycle.py`'s `finalize_report()`.

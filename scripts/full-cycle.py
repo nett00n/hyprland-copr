@@ -41,6 +41,7 @@ from lib.cache import compute_input_hashes, stale_advisories
 from lib.config import env_flag
 from lib.copr import (
     copr_blocked_packages,
+    dep_regression_holds,
     in_flight_builds,
     published_builds,
     mock_failed_packages,
@@ -670,6 +671,17 @@ def run_build_pipeline(
         if skip_copr or not copr_repo
         else copr_blocked_packages(packages, all_packages, target)
     )
+    # #COPR-0007: a dependency whose rebuild broke a dependent is not published.
+    held = (
+        {}
+        if skip_copr or not copr_repo
+        else dep_regression_holds(packages, all_packages, target)
+    )
+    if held:
+        print(
+            f"\n  ✗ holding back dependency regression(s): {', '.join(sorted(held))}",
+            file=sys.stderr,
+        )
     if blocked:
         failed = mock_failed_packages(packages, target)
         held_back = sorted(set(blocked) - set(failed))
@@ -736,6 +748,11 @@ def run_build_pipeline(
                 "skipped",
                 reason=reason,
             )
+            continue
+
+        if pkg in held:
+            event("copr", target, pkg, "skip", reason=held[pkg], ver=pkg_ver)
+            build_db.set_stage(pkg, "copr", target, run_id, "skipped", reason=held[pkg])
             continue
 
         if coverage_blocked:

@@ -171,10 +171,55 @@ def _dnf_search(name: str) -> list[str]:
         return []
 
 
+_MISSING_DEP_MSG_RE = re.compile(
+    r'^missing (?:[\w+-]+ )*(?:package|dependency)\b[:\s]*"?([^"\s]+)'
+)
+_DEP_REBUILT_RE = re.compile(r"dep rebuilt: ([^)]*)")
+_COMPILE_FAIL_RE = re.compile(r"^compilation error|^failed during build .*error:")
+
+
+def likely_cause(messages: list[str], reason: str) -> str:
+    """#COPR-0009, #COPR-0028: one human hint for a failed stage, or "".
+
+    `messages` are analyzer messages (never raw log lines), `reason` the stage row's
+    reason. Only recognised patterns produce a hint; a cause is never guessed.
+    """
+    for msg in messages:
+        m = _MISSING_DEP_MSG_RE.match(msg)
+        if m:
+            return (
+                f"missing BuildRequires for {m.group(1)} -- add it to build_requires "
+                "(autoheal found no provider)"
+            )
+    if any(
+        msg.startswith("file declared in packages.yaml but not found")
+        for msg in messages
+    ):
+        return "files: list out of date -- remove the entry the build does not produce"
+    forced = _DEP_REBUILT_RE.search(reason or "")
+    if forced and any(_COMPILE_FAIL_RE.match(msg) for msg in messages):
+        deps = [
+            re.sub(r"\s*\[[^\]]*\]", "", d).strip() for d in forced.group(1).split(",")
+        ]
+        return (
+            f"likely API change in dependency {', '.join(d for d in deps if d)} -- "
+            "fix with build.prep or wait for upstream"
+        )
+    return ""
+
+
 def suggest_providers(dep: str, method: str) -> list[str]:
     """#COPR-0009, #BUG-0087: return package names that provide the missing dependency."""
     if method == "pkgconfig":
         return _dnf_whatprovides(f"pkgconfig({dep})")
+    if method == "cmake-find":
+        # #COPR-0029: a built-in FindX.cmake module name (GIF, ZLIB, ...); the real
+        # package map is deps_autoheal.CMAKE_FIND_MODULE_PACKAGES, this is the hint.
+        return (
+            _dnf_whatprovides(f"cmake({dep})")
+            or _dnf_whatprovides(f"cmake({dep.lower()})")
+            or _dnf_whatprovides(f"pkgconfig({dep.lower()})")
+        )
     if method == "cmake":
         # #COPR-0029: CMake config packages are provided as cmake(X), usually
         # with X's exact case; some -devel packages only provide the lowercase.
@@ -448,6 +493,16 @@ _MOCK_BUILD_RULES: list[_Rule] = [
         'missing dependency: "{1}" (tried {2})',
         1,
         2,
+    ),
+    # CMake Error at .../FindPackageHandleStandardArgs.cmake:290 (message):
+    #   Could NOT find GIF (missing: GIF_LIBRARY GIF_INCLUDE_DIR)
+    # Indented, so the non-fatal "-- Could NOT find Doxygen" status note is not matched.
+    _rule(
+        r"^\s+Could NOT find (\w+) \(missing:",
+        'missing CMake module package: "{1}"',
+        1,
+        "cmake-find",
+        match=True,
     ),
     # meson.build:98:20: ERROR: C++ shared or static library 'sndio' not found
     _rule(

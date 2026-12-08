@@ -42,6 +42,15 @@ Sections, in order:
    [retention](COPR-0022-run-scoped-logs-and-summary.md)) prints `log pruned: <path>`
    instead of failing the report.
 
+   When the excerpt matches a known pattern, one `likely cause:` line follows it
+   (from `lib.log_analysis.likely_cause()`, patterns listed in
+   [COPR-0009](COPR-0009-log-analysis.md)): a missing dependency → "missing BuildRequires
+   for X"; a compile error in a build the `reason` says was forced by a rebuilt
+   dependency (`forced (dep rebuilt: X)`, also when a later cached `prior-failed` row hides it: the
+   failed `mock` history since the last success is read) → "likely API change in dependency X"; a
+   declared file the build does not produce → "files: list out of date". No match, no
+   line: a cause is never guessed.
+
 Options: `PACKAGE=<name>` limits sections 2–4 to one package, `TARGET=<target>` to one
 target, `HOURS=<n>` widens or narrows the window, `FORMAT=text|md` (default `text`;
 `md` renders log paths as Markdown links). An empty DB or an empty window prints
@@ -75,7 +84,8 @@ command reports, it does not gate.
 `tests/test_last_build.py`: a fixture DB with runs inside and outside the window;
 newest-row resolution (a failure fixed by a later run is dropped); stage counts and
 slowest ordering; the 20-line excerpt cap; pruned-log message; the `PACKAGE`/`TARGET`
-filters; the empty-DB message; `md` link rendering.
+filters; the empty-DB message; `md` link rendering; the `likely cause:` line (present
+for a recognised pattern, absent otherwise, dependency named from the `reason`).
 
 ## Status
 

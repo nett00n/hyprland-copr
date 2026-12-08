@@ -21,6 +21,7 @@ from lib.copr import (
     blackout_chroots,
     check_copr_credentials,
     chroot_coverage,
+    dep_regression_holds,
     download_chroot_log,
     fetch_failed_chroot_logs,
     get_build_chroots,
@@ -1392,3 +1393,64 @@ class TestPublishedBuilds:
         mock_urlopen.return_value.__enter__.return_value = resp
         assert published_builds("nett00n/hyprland") == {}
         assert "warning" in capsys.readouterr().err
+
+
+class TestDepRegressionHolds:
+    """#COPR-0007: a dependency whose rebuild broke a dependent is not published."""
+
+    PKGS = {
+        "hare-ev": {"version": "1", "devel": {"files": []}},
+        "wlhc": {"version": "1", "depends_on": ["hare-ev"]},
+        "wlhc-extras": {"version": "1", "depends_on": ["wlhc"]},
+        "other": {"version": "1"},
+    }
+
+    def _mock(self, pkg, state, reason=""):
+        run_id = build_db.start_run(TARGET, "fedora", "44", "x86_64")
+        build_db.set_stage(pkg, "mock", TARGET, run_id, state, reason=reason)
+
+    def test_dep_forced_failure_holds_the_dependency_and_its_dependents(self):
+        self._mock("wlhc", "failed", "forced (dep rebuilt: hare-ev)")
+        holds = dep_regression_holds(self.PKGS, self.PKGS, TARGET)
+        assert set(holds) == {"hare-ev", "wlhc", "wlhc-extras"}
+        assert holds["hare-ev"] == (
+            "held: dependent wlhc failed mock after hare-ev rebuild"
+        )
+        assert "other" not in holds
+
+    def test_stage_suffix_in_reason_is_ignored(self):
+        self._mock("wlhc", "failed", "forced (dep rebuilt: hare-ev [srpm])")
+        assert "hare-ev" in dep_regression_holds(self.PKGS, self.PKGS, TARGET)
+
+    def test_self_caused_failure_holds_no_dependency(self):
+        self._mock("wlhc", "failed", "hash-mismatch")
+        assert dep_regression_holds(self.PKGS, self.PKGS, TARGET) == {}
+
+    def test_hold_survives_cached_prior_failed_nights(self):
+        self._mock("wlhc", "failed", "forced (dep rebuilt: hare-ev)")
+        self._mock("wlhc", "failed", "prior-failed")
+        assert "hare-ev" in dep_regression_holds(self.PKGS, self.PKGS, TARGET)
+
+    def test_hold_ends_when_the_dependent_builds_again(self):
+        self._mock("wlhc", "failed", "forced (dep rebuilt: hare-ev)")
+        self._mock("wlhc", "success", "hash-mismatch")
+        assert dep_regression_holds(self.PKGS, self.PKGS, TARGET) == {}
+
+    def test_old_failure_before_a_success_is_not_resurrected(self):
+        self._mock("wlhc", "failed", "forced (dep rebuilt: hare-ev)")
+        self._mock("wlhc", "success", "hash-mismatch")
+        self._mock("wlhc", "failed", "hash-mismatch")
+        assert dep_regression_holds(self.PKGS, self.PKGS, TARGET) == {}
+
+    def test_other_target_does_not_hold(self):
+        run_id = build_db.start_run("fedora-43-x86_64", "fedora", "43", "x86_64")
+        build_db.set_stage(
+            "wlhc", "mock", "fedora-43-x86_64", run_id, "failed",
+            reason="forced (dep rebuilt: hare-ev)",
+        )
+        assert dep_regression_holds(self.PKGS, self.PKGS, TARGET) == {}
+
+    def test_result_is_limited_to_packages_in_this_run(self):
+        self._mock("wlhc", "failed", "forced (dep rebuilt: hare-ev)")
+        run = {"hare-ev": self.PKGS["hare-ev"]}
+        assert set(dep_regression_holds(run, self.PKGS, TARGET)) == {"hare-ev"}

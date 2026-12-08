@@ -587,6 +587,56 @@ def block_transitive_dependents(
     return blocked
 
 
+_DEP_REBUILT_RE = re.compile(r"dep rebuilt: ([^)]*)")
+
+
+def dep_forced_names(package: str, target: str) -> set[str]:
+    """Dependencies named by `forced (dep rebuilt: ...)` in `package`'s failed mock
+    rows since its last non-failed one (newest first, stopping at that row).
+    #COPR-0007, #COPR-0028"""
+    names: set[str] = set()
+    for row in reversed(build_db.stage_history(package, "mock", target)):
+        if row.get("state") != "failed":
+            break
+        m = _DEP_REBUILT_RE.search(row.get("reason") or "")
+        if m:
+            names.update(
+                re.sub(r"\s*\[[^\]]*\]", "", n).strip() for n in m.group(1).split(",")
+            )
+    return names - {""}
+
+
+def dep_regression_holds(
+    packages: dict, all_packages: dict, target: str
+) -> dict[str, str]:
+    """#COPR-0007: map each package that must not be published because a dependent
+    failed mock on a build forced by that package's rebuild -> the reason.
+
+    Derived from `stage_history` on every call, so it outlives the cached
+    `prior-failed` rows of later nights and ends the night the dependent's mock
+    passes. The held dependency's own transitive dependents are held with it
+    (block_transitive_dependents()); the result is limited to `packages`.
+    """
+    roots: dict[str, set[str]] = {}
+    for dependent in all_packages:
+        if (build_db.get_stage(dependent, "mock", target) or {}).get(
+            "state"
+        ) != "failed":
+            continue
+        for dep in dep_forced_names(dependent, target) & set(all_packages):
+            roots.setdefault(dep, set()).add(dependent)
+    reasons: dict[str, str] = {}
+    for pkg, via in block_transitive_dependents(
+        sorted(roots), packages, all_packages
+    ).items():
+        failed = sorted({d for x in via for d in roots[x]})
+        reasons[pkg] = (
+            f"held: dependent {', '.join(failed)} failed mock after "
+            f"{', '.join(sorted(set(via)))} rebuild"
+        )
+    return reasons
+
+
 def resolve_batch_chain(
     pkg: str,
     all_packages: dict,

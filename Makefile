@@ -24,6 +24,10 @@ SUPPORTED        := 43 44 45 46
 # SUPPORTED/SUPPORTED_FEDORA_VERSIONS already don't.
 CANONICAL_FEDORA_VERSION := 43
 IMAGE_NAME       := rpm-toolbox
+# #COPR-0011: content hash of the image's build inputs, stamped on the image as a
+# label by container-build and compared by check-image, so editing the
+# Containerfile can't be silently ignored by an older image.
+CONTAINERFILE_SHA := $(shell cat Containerfile docker/mock-group.sh | sha256sum | cut -c1-16)
 HIGHLIGHT_PREFIX ?= █▓▒░
 
 # Accept either PACKAGE or PKG; PACKAGE takes precedence
@@ -233,6 +237,11 @@ else
 	@$(CONTAINER_SUDO) $(CONTAINER_RUNTIME) image inspect $(IMAGE_NAME) >/dev/null 2>&1 || \
 		(echo "$(HIGHLIGHT_PREFIX) ✗ Container image not found: $(IMAGE_NAME)"; \
 		 echo "$(HIGHLIGHT_PREFIX) Run: make container-build"; exit 1)
+	@built="$$($(CONTAINER_SUDO) $(CONTAINER_RUNTIME) image inspect --format '{{index .Labels "copr.containerfile-sha"}}' $(IMAGE_NAME) 2>/dev/null)"; \
+		if [ "$$built" != "$(CONTAINERFILE_SHA)" ]; then \
+			echo "$(HIGHLIGHT_PREFIX) ✗ Container image is stale: $(IMAGE_NAME) was built from different Containerfile inputs (image: $${built:-none}, current: $(CONTAINERFILE_SHA))"; \
+			echo "$(HIGHLIGHT_PREFIX) Run: make container-build"; exit 1; \
+		fi
 endif
 
 check-venv: ## Verify .venv exists and has Python
@@ -453,6 +462,7 @@ container-build: ## Build the single container image (builds every SUPPORTED chr
 	$(call run_with_result,$(CONTAINER_SUDO) $(CONTAINER_RUNTIME) build \
 		--build-arg UID=$(USER_ID) \
 		--build-arg GID=$(GROUP_ID) \
+		--label copr.containerfile-sha=$(CONTAINERFILE_SHA) \
 		-t $(IMAGE_NAME) \
 		-f Containerfile .,Built $(IMAGE_NAME),Container build failed)
 

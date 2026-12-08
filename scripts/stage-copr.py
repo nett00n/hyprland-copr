@@ -36,6 +36,8 @@ from lib.config import env_flag, setup_logging
 from lib.copr import (
     blackout_chroots,
     block_transitive_dependents,
+    dep_regression_holds,
+    local_chroots,
     fetch_failed_chroot_logs,
     in_flight_builds,
     ineligible_packages,
@@ -359,6 +361,13 @@ def main() -> None:
     ineligible = ineligible_packages(copr_repo, packages)
     blocked = block_transitive_dependents(sorted(ineligible), packages, all_packages)
 
+    # #COPR-0007: a dependency whose rebuild broke a dependent (on any chroot of the
+    # matrix) is not published either.
+    held: dict[str, str] = {}
+    for chroot in sorted(local_chroots()):
+        for pkg, why in dep_regression_holds(packages, all_packages, chroot).items():
+            held.setdefault(pkg, why)
+
     # #COPR-0007: chain a package behind its own same-run dependencies as
     # Copr build batches, so a dependency rebuilt this same run (e.g. a
     # soname bump forcing a rebuild) lands before its consumers resubmit
@@ -407,6 +416,11 @@ def main() -> None:
             reason = f"blocked: dependency ineligible: {', '.join(blocked[pkg])}"
             status("copr", pkg, "skip", target, reason, version=ver)
             build_db.set_stage(pkg, "copr", target, run_id, "skipped", reason=reason)
+            continue
+
+        if pkg in held:
+            status("copr", pkg, "skip", target, held[pkg], version=ver)
+            build_db.set_stage(pkg, "copr", target, run_id, "skipped", reason=held[pkg])
             continue
 
         after_build_id = None
