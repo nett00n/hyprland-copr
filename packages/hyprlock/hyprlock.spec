@@ -1,13 +1,13 @@
-%global upstream_commit_subject VERSION: bump to 0.9.7
-%global upstream_commits 447
+%global upstream_commit_subject VERSION: bump to 0.9.8
+%global upstream_commits 460
 
 Name:           hyprlock
-Version:        0.9.7
-Release:        6%{?dist}
+Version:        0.9.8
+Release:        1%{?dist}
 Summary:        A gpu-accelerated screen lock for Hyprland
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprlock
-Source0:        https://github.com/hyprwm/hyprlock/archive/refs/tags/v0.9.7.tar.gz#/hyprlock-0.9.7.tar.gz
+Source0:        https://github.com/hyprwm/hyprlock/archive/refs/tags/v0.9.8.tar.gz#/hyprlock-0.9.8.tar.gz
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -41,8 +41,8 @@ Source repository: https://github.com/nett00n/hyprland-copr
 COPR repository:   https://copr.fedorainfracloud.org/coprs/nett00n/hyprland/
 
 Package info:
-Tag:               v0.9.7
-Commit:            74efcdc96ee6d08480815064dab5112e0101eb1a
+Tag:               v0.9.8
+Commit:            67fcb792c0ba89ded31d3b0685e4a5723cb7046f
 
 %prep
 %autosetup -p1
@@ -64,6 +64,6 @@ sed -i -e 's/const CTextResource::STextResourceData/const Hyprgraphics::CTextRes
 %{_sysconfdir}/pam.d/hyprlock
 
 %changelog
-* Sun Nov 01 2026 nett00n <copr@nett00n.org> - 0.9.7-6
+* Wed Dec 09 2026 nett00n <copr@nett00n.org> - 0.9.8-1
 
-- VERSION: bump to 0.9.7
+- VERSION: bump to 0.9.8
