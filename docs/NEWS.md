@@ -5,6 +5,14 @@ packages and which Fedora versions are built. Changes to the automation itself g
 `docs/CHANGELOG.md`. Newest first, dated `## YYYY-MM-DD` entries, one short paragraph each.
 README shows the most recent entries - see `scripts/lib/readme_content.py:get_recent_news()`.
 
+## 2026-12-13
+
+Deleted Packages
+
+- hyprland-plugins
+
+Hyprland plugins maintanace is the most breakable package in repo, support of it costs too much and hyprpm is a better tool for this job. 
+
 ## 2026-12-06
 
 Fixed Packages:

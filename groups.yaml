@@ -24,7 +24,6 @@ hyprland:
   - hypridle
   - Hyprland
   - hyprland-guiutils
-  - hyprland-plugins
   - hyprland-qt-support
   - hyprlauncher
   - hyprlock

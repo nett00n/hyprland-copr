@@ -24,6 +24,14 @@ Feel free to reuse automation from this repository for your own copr-projects
 
 ## News
 
+### 2026-12-13
+
+Deleted Packages
+
+- hyprland-plugins
+
+Hyprland plugins maintanace is the most breakable package in repo, support of it costs too much and hyprpm is a better tool for this job.
+
 ### 2026-12-06
 
 Fixed Packages:
@@ -56,17 +64,6 @@ Added Packages:
 - bluemancz-hyprmod - Native GTK4/libadwaita settings app for Hyprland: live preview, Bezier curve editor, monitor layout, keybinds, window rules
 - bluemancz-hyprland-config, bluemancz-hyprland-monitors, bluemancz-hyprland-schema, bluemancz-hyprland-socket, bluemancz-hyprland-state - Python libraries hyprmod depends on, prefixed with their GitHub owner since they are not first-party Hyprland projects
 
-### 2026-11-17
-
-Added Packages:
-
-- waycorner - Hot corners for Wayland: run a command when the pointer hits a screen corner or edge
-
-Fixed Packages:
-
-- waylock - pinned to 1.6.0: 1.7.0 needs a newer Zig than Fedora ships and failed on every Fedora version
-- Hyprland - `Hyprland --version` now also shows the build date, branch (the release tag), commit message and commit count instead of `unknown`/`0`
-
 [📝 More posts on GitHub](https://github.com/nett00n/hyprland-copr/blob/main/docs/NEWS.md)
 
 
@@ -93,7 +90,6 @@ Fixed Packages:
 - `hypridle` — An idle management daemon for Hyprland
 - `hyprland` — A Modern C++ Wayland Compositor
 - `hyprland-guiutils` — Hyprland GUI utilities
-- `hyprland-plugins` — Official plugins for Hyprland
 - `hyprland-qt-support` — A qml style provider for hypr* qt apps
 - `hyprlauncher` — A multipurpose and versatile launcher / picker for Hyprland
 - `hyprlock` — A gpu-accelerated screen lock for Hyprland

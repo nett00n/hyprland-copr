@@ -143,52 +143,6 @@ hyprland-guiutils:
     sha256: 16f92a6c5a22ac58e1fc313f6b202c188da45e804e1f21ff57dfd0da5c1a01b7
     size: 18083
     recorded: '2026-12-12'
-hyprland-plugins:
-  hyprland-plugins-b324783.tar.gz:
-    url: https://github.com/hyprwm/hyprland-plugins/archive/b3247839c94ceb76506730841f0b3735feccf37c/hyprland-plugins-b324783.tar.gz
-    sha256: e5bd21314eec77173070340b83b867788a106e45b234c02bf86bc1bce65569f2
-    size: 32158
-    recorded: '2026-08-05'
-  hyprland-plugins-00862ca.tar.gz:
-    url: https://github.com/hyprwm/hyprland-plugins/archive/00862ca3e2908857f9660adbba1b2d55796aaa43/hyprland-plugins-00862ca.tar.gz
-    sha256: bf81a3140516df649951a830d453d77bc48e6f8e8503b0867f5f95afc53d43b1
-    size: 32258
-    recorded: '2026-12-12'
-  hyprland-plugins-a9eaa52.tar.gz:
-    url: https://github.com/hyprwm/hyprland-plugins/archive/a9eaa5263ae64291c1711c43bd5602c4a8b88c7c/hyprland-plugins-a9eaa52.tar.gz
-    sha256: c80f8c722d9728be7e43ab76445e03b996d89087bf20ebfc2d788b1cd0931d9e
-    size: 32278
-    recorded: '2026-08-08'
-  hyprland-plugins-83ce4b2.tar.gz:
-    url: https://github.com/hyprwm/hyprland-plugins/archive/83ce4b2a70d3c1a6ed8dc6db7f1fac17db2215b1/hyprland-plugins-83ce4b2.tar.gz
-    sha256: bf6586fdb3c4a417391cbc5d02f4c0ea39bbb84d9df51ff753ec00e20154f74c
-    size: 32204
-    recorded: '2026-08-23'
-  hyprland-plugins-2b41ad8.tar.gz:
-    url: https://github.com/hyprwm/hyprland-plugins/archive/2b41ad87ba68226472b8a811c3f580a1eabb10bb/hyprland-plugins-2b41ad8.tar.gz
-    sha256: 5f1fa903f6db3f9a06944d3ece82fbd25defea2d61d54b3b13d2d36a94d35db5
-    size: 32339
-    recorded: '2026-08-24'
-  hyprland-plugins-67bedb1.tar.gz:
-    url: https://github.com/hyprwm/hyprland-plugins/archive/67bedb1699c7597100e26ce65159e92c8f62420a/hyprland-plugins-67bedb1.tar.gz
-    sha256: 71a4b998d95baa3ce7bdfd773c75b71119b005e8919af2317fa2fa152f183797
-    size: 32413
-    recorded: '2026-08-29'
-  hyprland-plugins-67c3a4c.tar.gz:
-    url: https://github.com/hyprwm/hyprland-plugins/archive/67c3a4c019f223c27b5bdc6bb656ce891a60861a/hyprland-plugins-67c3a4c.tar.gz
-    sha256: 6fac8c5dbb36521cdf0bd5e7bc07e1d04e62301911abd583bd0e011f892688b9
-    size: 32424
-    recorded: '2026-09-04'
-  hyprland-plugins-722f15a.tar.gz:
-    url: https://github.com/hyprwm/hyprland-plugins/archive/722f15a77768eab13f01f5e5dce024bd2f61f270/hyprland-plugins-722f15a.tar.gz
-    sha256: 6a82793c490709c3f1794a6592e50d733369c235af390e913df45e98acd24a4d
-    size: 32408
-    recorded: '2026-09-12'
-  hyprland-plugins-faf5ef1.tar.gz:
-    url: https://github.com/hyprwm/hyprland-plugins/archive/faf5ef1bd5916051ed3252463697dd2ae479f629/hyprland-plugins-faf5ef1.tar.gz
-    sha256: fcdc057e6d855355d4e09b25aed3ffe5ee72373c13c5c6e5c3b71bb759d3ee5c
-    size: 32308
-    recorded: '2026-09-13'
 hyprland-protocols:
   hyprland-protocols-0.7.0.tar.gz:
     url: https://github.com/hyprwm/hyprland-protocols/archive/refs/tags/v0.7.0.tar.gz#/hyprland-protocols-0.7.0.tar.gz
