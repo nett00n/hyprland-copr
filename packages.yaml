@@ -188,7 +188,7 @@ bare:
   - '%{_mandir}/man1/bare.1*'
   - '%{_mandir}/man5/bare.5*'
   license: MIT
-  release: 20
+  release: 22
   requires: []
   rpm:
     no_debug_package: false
@@ -1417,9 +1417,7 @@ hyprlauncher:
   version: 0.1.7
 hyprlock:
   build:
-    prep:
-    - sed -i -e '/^using namespace Hyprgraphics;$/d' -e '/<hyprgraphics\/color\/Color.hpp>/d' src/defines.hpp
-    - sed -i -e 's/const CTextResource::STextResourceData/const Hyprgraphics::CTextResource::STextResourceData/' -e 's/ASP<IAsyncResource>/ASP<Hyprgraphics::IAsyncResource>/' src/renderer/AsyncResourceManager.hpp
+    prep: []
     system: cmake
   build_requires:
   - cmake
@@ -1453,7 +1451,7 @@ hyprlock:
   - '%{_datadir}/hypr/hyprlock.conf'
   - '%{_sysconfdir}/pam.d/hyprlock'
   license: BSD-3-Clause
-  release: 1
+  release: 2
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
@@ -1757,8 +1755,7 @@ hyprsunset:
   version: 0.4.0
 hyprsysteminfo:
   build:
-    prep:
-    - sed -i '/find_package(Qt6.*WaylandClient)/a find_package(Qt6 REQUIRED COMPONENTS WaylandClientPrivate)' CMakeLists.txt
+    prep: []
     system: cmake
   build_requires:
   - aquamarine
@@ -1775,11 +1772,6 @@ hyprsysteminfo:
   - pkgconfig(libdrm)
   - pkgconfig(libpci)
   - pkgconfig(pixman-1)
-  - qt6-qtbase-devel
-  - qt6-qtbase-private-devel
-  - qt6-qtdeclarative-devel
-  - qt6-qtquickcontrols2-devel
-  - qt6-qtwayland-devel
   depends_on:
   - aquamarine
   - glaze
@@ -1787,14 +1779,14 @@ hyprsysteminfo:
   - hyprtoolkit
   - hyprutils
   description: |
-    A tiny qt6/qml application to display information about the running system
+    A tiny hyprtoolkit application to display information about the running system
   files:
   - '%doc README.md'
   - '%license LICENSE'
   - '%{_bindir}/hyprsysteminfo'
   - '%{_datadir}/applications/hyprsysteminfo.desktop'
   license: BSD-3-Clause
-  release: 37
+  release: 38
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'

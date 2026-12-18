@@ -19,6 +19,10 @@ in `docs/CONTRIBUTING.md` "Changelog".
 History before this file's introduction (2026-08-02) is not backfilled - see
 `git log`.
 
+## 2026-12-18
+
+- COPR-0007: a Copr submission that fails before a build is created (upload or API error, no build id) is recorded `failed` instead of `unknown`, so `make last-build` and the nightly summary show it.
+
 ## 2026-12-06
 
 - COPR-0007: a dependency whose rebuild made a dependent fail mock (`forced (dep rebuilt: X)`) is held back from Copr, with its dependents, until the dependent builds again (`held: dependent D failed mock after X rebuild`).

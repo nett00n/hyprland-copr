@@ -3,7 +3,7 @@
 
 Name:           hyprsysteminfo
 Version:        0.2.0
-Release:        37%{?dist}
+Release:        38%{?dist}
 Summary:        System info utility for Hyprland
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprsysteminfo
@@ -23,17 +23,12 @@ BuildRequires:  ninja-build
 BuildRequires:  pkgconfig(libdrm)
 BuildRequires:  pkgconfig(libpci)
 BuildRequires:  pkgconfig(pixman-1)
-BuildRequires:  qt6-qtbase-devel
-BuildRequires:  qt6-qtbase-private-devel
-BuildRequires:  qt6-qtdeclarative-devel
-BuildRequires:  qt6-qtquickcontrols2-devel
-BuildRequires:  qt6-qtwayland-devel
 
 
 
 
 %description
-A tiny qt6/qml application to display information about the running system
+A tiny hyprtoolkit application to display information about the running system
 
 Maintainer info:
 
@@ -47,7 +42,6 @@ Commit:            6f68a726531b53d87c6dd6ce474face27dde02ff
 
 %prep
 %autosetup -p1
-sed -i '/find_package(Qt6.*WaylandClient)/a find_package(Qt6 REQUIRED COMPONENTS WaylandClientPrivate)' CMakeLists.txt
 
 %build
 %cmake
@@ -63,6 +57,6 @@ sed -i '/find_package(Qt6.*WaylandClient)/a find_package(Qt6 REQUIRED COMPONENTS
 %{_datadir}/applications/hyprsysteminfo.desktop
 
 %changelog
-* Sun Apr 26 2026 nett00n <copr@nett00n.org> - 0.2.0-37
+* Sun Apr 26 2026 nett00n <copr@nett00n.org> - 0.2.0-38
 
 - version: bump to 0.2.0

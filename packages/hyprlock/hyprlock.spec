@@ -3,7 +3,7 @@
 
 Name:           hyprlock
 Version:        0.9.8
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A gpu-accelerated screen lock for Hyprland
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprlock
@@ -46,8 +46,6 @@ Commit:            67fcb792c0ba89ded31d3b0685e4a5723cb7046f
 
 %prep
 %autosetup -p1
-sed -i -e '/^using namespace Hyprgraphics;$/d' -e '/<hyprgraphics\/color\/Color.hpp>/d' src/defines.hpp
-sed -i -e 's/const CTextResource::STextResourceData/const Hyprgraphics::CTextResource::STextResourceData/' -e 's/ASP<IAsyncResource>/ASP<Hyprgraphics::IAsyncResource>/' src/renderer/AsyncResourceManager.hpp
 
 %build
 %cmake
@@ -64,6 +62,6 @@ sed -i -e 's/const CTextResource::STextResourceData/const Hyprgraphics::CTextRes
 %{_sysconfdir}/pam.d/hyprlock
 
 %changelog
-* Wed Dec 09 2026 nett00n <copr@nett00n.org> - 0.9.8-1
+* Wed Dec 09 2026 nett00n <copr@nett00n.org> - 0.9.8-2
 
 - VERSION: bump to 0.9.8

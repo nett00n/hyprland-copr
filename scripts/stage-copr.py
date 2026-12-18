@@ -251,12 +251,19 @@ def run_for_package(
     if timed_out:
         ok = True
 
-    # In async mode, or a synchronous watch that timed out (see above):
+    # #COPR-0007: a call that failed before any build existed (upload / API error,
+    # no "Created builds: N" so no build_id) is a plain failure in every mode.
+    # "unknown" means "a build exists on Copr and is not terminal yet"; with no
+    # build_id it can never be polled and only hides the failure as "pending".
+    # Otherwise, in async mode or a synchronous watch that timed out (see above):
     # successful submission → "unknown" state (build pending/still running).
     # In sync mode that actually watched to a terminal state: "success"/"failed".
-    state = (
-        "unknown" if (not synchronous or timed_out) else ("success" if ok else "failed")
-    )
+    if not ok and build_id is None:
+        state = "failed"
+    elif not synchronous or timed_out:
+        state = "unknown"
+    else:
+        state = "success" if ok else "failed"
 
     status("copr", pkg, "ok" if ok else "fail", target, version=ver)
 

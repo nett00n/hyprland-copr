@@ -586,6 +586,76 @@ class TestStageCoprBlocking:
         assert entry["reason"]
         mock_fetch_logs.assert_not_called()
 
+    def _run_async(self, run_id, tmp_path, result):
+        """Drive run_for_package() in async mode with a mocked copr-cli result."""
+        pkg = "test-pkg"
+        srpm_path = tmp_path / "path.src.rpm"
+        srpm_path.write_bytes(b"srpm")
+        build_db.set_stage(
+            pkg, "srpm", CANONICAL_TARGET, run_id, "success", path=str(srpm_path)
+        )
+        build_db.set_stage(pkg, "mock", CANONICAL_TARGET, run_id, "success")
+        with (
+            patch.object(stage_copr, "run_cmd", return_value=result),
+            patch.object(stage_copr, "fetch_failed_chroot_logs"),
+            patch.object(stage_copr, "get_package_log_dir", return_value=tmp_path),
+            patch.object(stage_copr, "ROOT", tmp_path),
+        ):
+            ok = stage_copr.run_for_package(
+                pkg,
+                {"version": "1.0.0", "release": 1},
+                "43",
+                "nett00n/hyprland",
+                proceed=False,
+                target=TARGET,
+                run_id=run_id,
+                synchronous=False,
+            )
+        return ok, build_db.get_stage(pkg, "copr", TARGET)
+
+    def test_copr_async_failure_without_build_id_is_failed(self, run_id, tmp_path):
+        """#COPR-0007 (run 647): a copr-cli call that fails before any build is
+        created (upload / API error, no "Created builds: N") must be `failed`,
+        not `unknown` -- `unknown` reads as "pending" in last-build, the stage
+        counts and the nightly summary, hiding the failure."""
+        ok, entry = self._run_async(
+            run_id,
+            tmp_path,
+            (
+                False,
+                "Uploading package x.src.rpm\n",
+                "Something went wrong:\n"
+                "Error: Response is not in JSON format, there is probably a bug "
+                "in the API code.\n"
+                "Try 'copr-cli --debug' for more info.\n",
+            ),
+        )
+        assert ok is False
+        assert entry["state"] == "failed"
+        assert entry.get("build_id") is None
+        assert entry["reason"] == "Try 'copr-cli --debug' for more info."
+
+    def test_copr_async_success_stays_unknown_with_build_id(self, run_id, tmp_path):
+        """#COPR-0007: a successful --nowait submission is still `unknown`
+        (pending) and carries its build_id."""
+        ok, entry = self._run_async(
+            run_id, tmp_path, (True, "Created builds: 123\n", "")
+        )
+        assert ok is True
+        assert entry["state"] == "unknown"
+        assert entry["build_id"] == 123
+
+    def test_copr_async_failure_with_build_id_stays_unknown(self, run_id, tmp_path):
+        """#COPR-0007: if copr-cli printed "Created builds: N" before failing, the
+        build exists on Copr, so the row stays `unknown` + build_id (pollable)."""
+        ok, entry = self._run_async(
+            run_id,
+            tmp_path,
+            (False, "Created builds: 123\n", "Error: connection reset\n"),
+        )
+        assert entry["state"] == "unknown"
+        assert entry["build_id"] == 123
+
 
 class TestStageCoprInFlight:
     """#COPR-0007: a build of the current SRPM already pending/running on Copr

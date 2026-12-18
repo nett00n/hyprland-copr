@@ -95,6 +95,17 @@ async one: via `copr-wait`'s bounded poll, or the next run's pre-submit
 `poll_copr_status()`. A row's `reason` is now always populated on any non-`success`
 outcome, not just the skip-gate reasons above (#BUG-0107).
 
+A `copr-cli` call that exits non-zero **before any build exists** (no `Created builds: N`
+line was printed, so no `build_id`: the upload or the Copr API call itself failed) is
+recorded `failed` with the last line of stderr as its `reason`, in async mode too.
+`unknown` is reserved for a build that exists on Copr: an async submission that
+succeeded, or a failed or timed-out call that still printed a `build_id`, which stays
+pollable. Without this rule a failed upload was stored as `unknown` with a NULL
+`build_id` and read as "pending" in `make last-build`, the stage counts and the nightly
+summary, so a run could be `failed` with `Failures (0)`. The package is still
+resubmitted the next night (the in-progress skip needs a `build_id`, the cache needs
+`success`).
+
 ## Implementation
 
 - `lib/copr.py`: `dep_regression_holds()` maps each held package to its reason; merged next to
@@ -136,6 +147,11 @@ outcome, not just the skip-gate reasons above (#BUG-0107).
   above), and a watch timeout is now recorded `unknown`+`build_id`+`reason` rather
   than a stranded `failed` (see Behavior above) — so a stray manual
   `SYNCHRONOUS_COPR_BUILD=true` run can no longer strand a row either.
+- Quirk (run 647, 2026-12-18): two async uploads (hyprlock, hyprsysteminfo) failed with
+  `Error: Response is not in JSON format, there is probably a bug in the API code.`
+  (a Copr API error, nothing created). They were recorded `unknown`/`build_id=NULL`, so
+  the run showed `failed` but `Failures (0)`. Fixed by recording a no-`build_id` failure
+  as `failed` (see Behavior above).
 - Quirk: copr rows are keyed by one local `target`, but Copr fans a submission out to
   its own chroot set — a real per-chroot matrix view needs `stage_results` (or a
   separate table) keyed by the Copr chroot, not the local one.
@@ -210,6 +226,10 @@ outcome, not just the skip-gate reasons above (#BUG-0107).
 
 ### Unit
 
+- `tests/integration/test_entry_points.py::TestStageCoprBlocking` async-submission cases: a
+  failed upload with no `build_id` is `failed` with a `reason`, while a successful
+  `--nowait` submission, and a failed call that still printed `Created builds: N`, stay
+  `unknown` with their `build_id`.
 - `tests/test_copr.py` (incl. `poll_copr_status`'s bounded-retry `deadline_s`/
   `interval_s` behavior, `in_flight_builds()` and `published_builds()`),
   `tests/test_pipeline_copr_stage_utils.py`.
