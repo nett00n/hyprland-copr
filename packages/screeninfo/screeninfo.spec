@@ -1,18 +1,19 @@
 %global debug_package %{nil}
 
 Name:           screeninfo
-Version:        0.8.1
-Release:        14%{?dist}
+Version:        0.9.0
+Release:        1%{?dist}
 Summary:        Fetch location and size of physical screens
 BuildArch:      noarch
 License:        MIT
 URL:            https://github.com/rr-/screeninfo
-Source0:        https://github.com/rr-/screeninfo/archive/refs/tags/0.8.1.tar.gz#/screeninfo-0.8.1.tar.gz
+Source0:        https://github.com/rr-/screeninfo/archive/refs/tags/0.9.0.tar.gz#/screeninfo-0.9.0.tar.gz
 
 BuildRequires:  pyproject-rpm-macros
 BuildRequires:  python3-devel
 BuildRequires:  python3-pip
 BuildRequires:  python3-poetry-core
+
 
 
 
@@ -42,6 +43,6 @@ Package info:
 %license LICENSE.md
 
 %changelog
-* Fri Sep 18 2026 nett00n <copr@nett00n.org> - 0.8.1-14
+* Fri Dec 18 2026 nett00n <copr@nett00n.org> - 0.9.0-1
 
-- Update to 0.8.1
+- Update to 0.9.0

@@ -188,7 +188,7 @@ bare:
   - '%{_mandir}/man1/bare.1*'
   - '%{_mandir}/man5/bare.5*'
   license: MIT
-  release: 22
+  release: 23
   requires: []
   rpm:
     no_debug_package: false
@@ -2747,7 +2747,7 @@ screeninfo:
   - '%doc README.md'
   - '%license LICENSE.md'
   license: MIT
-  release: 14
+  release: 1
   requires: []
   rpm:
     buildarch: noarch
@@ -2757,7 +2757,7 @@ screeninfo:
     - '%{url}/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz'
   summary: Fetch location and size of physical screens
   url: https://github.com/rr-/screeninfo
-  version: 0.8.1
+  version: 0.9.0
 snappy-switcher:
   build:
     commands:
@@ -3280,7 +3280,7 @@ waypaper:
   - '%doc README.md'
   - '%license LICENSE'
   license: GPL-3.0-or-later
-  release: 6
+  release: 7
   requires:
   - gtk3
   - imageio-ffmpeg
