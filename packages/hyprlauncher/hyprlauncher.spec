@@ -1,13 +1,13 @@
-%global upstream_commit_subject VERSION: bump to 0.1.7
-%global upstream_commits 145
+%global upstream_commit_subject VERSION: bump to 0.1.8
+%global upstream_commits 173
 
 Name:           hyprlauncher
-Version:        0.1.7
-Release:        9%{?dist}
+Version:        0.1.8
+Release:        1%{?dist}
 Summary:        A multipurpose and versatile launcher / picker for Hyprland
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprlauncher
-Source0:        https://github.com/hyprwm/hyprlauncher/archive/refs/tags/v0.1.7.tar.gz#/hyprlauncher-0.1.7.tar.gz
+Source0:        https://github.com/hyprwm/hyprlauncher/archive/refs/tags/v0.1.8.tar.gz#/hyprlauncher-0.1.8.tar.gz
 
 BuildRequires:  aquamarine-devel
 BuildRequires:  cmake
@@ -44,8 +44,8 @@ Source repository: https://github.com/nett00n/hyprland-copr
 COPR repository:   https://copr.fedorainfracloud.org/coprs/nett00n/hyprland/
 
 Package info:
-Tag:               v0.1.7
-Commit:            d08efd580c782fbf52ec299f77cd6c0fef7ee3d5
+Tag:               v0.1.8
+Commit:            0c3c6a8f7bf83d312b8c9af5aa8e08435ad33705
 
 %prep
 %autosetup -p1
@@ -63,6 +63,6 @@ Commit:            d08efd580c782fbf52ec299f77cd6c0fef7ee3d5
 %{_bindir}/hyprlauncher
 
 %changelog
-* Tue Oct 20 2026 nett00n <copr@nett00n.org> - 0.1.7-9
+* Sun Dec 20 2026 nett00n <copr@nett00n.org> - 0.1.8-1
 
-- VERSION: bump to 0.1.7
+- VERSION: bump to 0.1.8

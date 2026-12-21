@@ -188,7 +188,7 @@ bare:
   - '%{_mandir}/man1/bare.1*'
   - '%{_mandir}/man5/bare.5*'
   license: MIT
-  release: 23
+  release: 24
   requires: []
   rpm:
     no_debug_package: false
@@ -1408,13 +1408,13 @@ hyprlauncher:
   - '%license LICENSE'
   - '%{_bindir}/hyprlauncher'
   license: BSD-3-Clause
-  release: 9
+  release: 1
   source:
     archives:
     - '%{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz'
   summary: A multipurpose and versatile launcher / picker for Hyprland
   url: https://github.com/hyprwm/hyprlauncher
-  version: 0.1.7
+  version: 0.1.8
 hyprlock:
   build:
     prep: []

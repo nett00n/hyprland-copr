@@ -51,6 +51,6 @@ Package info:
 %license LICENSE
 
 %changelog
-* Fri Dec 18 2026 nett00n <copr@nett00n.org> - 2.9-7
+* Mon Dec 21 2026 nett00n <copr@nett00n.org> - 2.9-7
 
 - Update to 2.9

@@ -2,7 +2,7 @@
 
 ## Upstream version refresh
 
-_Generated 2026-12-18 08:33:30 UTC by `make update-versions`._
+_Generated 2026-12-21 08:39:55 UTC by `make update-versions`._
 
 1 failure(s):
 
@@ -18,15 +18,15 @@ _Generated 2026-12-18 08:33:30 UTC by `make update-versions`._
 
 ## Issues
 
-### screeninfo (`/work/logs/runs/656/fedora-46-x86_64/screeninfo`)
+### screeninfo (`/work/logs/runs/661/fedora-46-x86_64/screeninfo`)
 
 ```
 
 █▓▒░ Mock build issues:
   - build error: metadata-generation-failed
-    /work/logs/runs/656/fedora-46-x86_64/screeninfo/21-mock-build.log:107: error: metadata-generation-failed
+    /work/logs/runs/661/fedora-46-x86_64/screeninfo/21-mock-build.log:107: error: metadata-generation-failed
   - failed during build (%build) — error: metadata-generation-failed
-    /work/logs/runs/656/fedora-46-x86_64/screeninfo/21-mock-build.log:113: error: Bad exit status from /var/tmp/rpm-tmp.rfC3WB (%build)
+    /work/logs/runs/661/fedora-46-x86_64/screeninfo/21-mock-build.log:112: error: Bad exit status from /var/tmp/rpm-tmp.xHpP27 (%build)
 ```
 
 ## No logs found
