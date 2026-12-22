@@ -188,7 +188,7 @@ bare:
   - '%{_mandir}/man1/bare.1*'
   - '%{_mandir}/man5/bare.5*'
   license: MIT
-  release: 24
+  release: 25
   requires: []
   rpm:
     no_debug_package: false
@@ -2733,21 +2733,22 @@ screeninfo:
     commands: []
     install: []
     no_lto: false
-    prep: []
+    prep:
+    - sed -i -E 's/"uv_build>=[^"]*"/"uv_build"/' pyproject.toml
     save_files: screeninfo
     system: python
   build_requires:
   - pyproject-rpm-macros
   - python3-devel
   - python3-pip
-  - python3-poetry-core
+  - python3-uv-build
   depends_on: []
   description: Python module for fetching location and size of physical screens, useful for placing GUI elements.
   files:
   - '%doc README.md'
   - '%license LICENSE.md'
   license: MIT
-  release: 1
+  release: 2
   requires: []
   rpm:
     buildarch: noarch
@@ -3280,7 +3281,7 @@ waypaper:
   - '%doc README.md'
   - '%license LICENSE'
   license: GPL-3.0-or-later
-  release: 7
+  release: 8
   requires:
   - gtk3
   - imageio-ffmpeg

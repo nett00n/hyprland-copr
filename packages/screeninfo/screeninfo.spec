@@ -2,7 +2,7 @@
 
 Name:           screeninfo
 Version:        0.9.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Fetch location and size of physical screens
 BuildArch:      noarch
 License:        MIT
@@ -12,7 +12,7 @@ Source0:        https://github.com/rr-/screeninfo/archive/refs/tags/0.9.0.tar.gz
 BuildRequires:  pyproject-rpm-macros
 BuildRequires:  python3-devel
 BuildRequires:  python3-pip
-BuildRequires:  python3-poetry-core
+BuildRequires:  python3-uv-build
 
 
 
@@ -30,6 +30,7 @@ Package info:
 
 %prep
 %autosetup -p1
+sed -i -E 's/"uv_build>=[^"]*"/"uv_build"/' pyproject.toml
 
 %build
 %pyproject_wheel
@@ -43,6 +44,6 @@ Package info:
 %license LICENSE.md
 
 %changelog
-* Fri Dec 18 2026 nett00n <copr@nett00n.org> - 0.9.0-1
+* Mon Dec 21 2026 nett00n <copr@nett00n.org> - 0.9.0-2
 
 - Update to 0.9.0
