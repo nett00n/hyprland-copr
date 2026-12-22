@@ -188,7 +188,7 @@ bare:
   - '%{_mandir}/man1/bare.1*'
   - '%{_mandir}/man5/bare.5*'
   license: MIT
-  release: 25
+  release: 26
   requires: []
   rpm:
     no_debug_package: false
@@ -2725,7 +2725,7 @@ satty:
     name: Satty
   summary: Satty - Modern Screenshot Annotation
   url: https://github.com/gabm/satty
-  version: 0.23.0
+  version: 0.23.1
 screeninfo:
   auto_update:
     release_type: latest-tag

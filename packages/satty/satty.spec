@@ -1,14 +1,14 @@
-%global upstream_commit_subject Updating version to v0.23.0
-%global upstream_commits 860
+%global upstream_commit_subject Updating version to v0.23.1
+%global upstream_commits 863
 
 Name:           satty
-Version:        0.23.0
+Version:        0.23.1
 Release:        1%{?dist}
 Summary:        Satty - Modern Screenshot Annotation
 License:        MPL-2.0
 URL:            https://github.com/gabm/satty
-Source0:        https://github.com/gabm/satty/archive/refs/tags/v0.23.0.tar.gz#/satty-0.23.0.tar.gz
-Source1:        satty-0.23.0-vendor.tar.gz
+Source0:        https://github.com/gabm/satty/archive/refs/tags/v0.23.1.tar.gz#/satty-0.23.1.tar.gz
+Source1:        satty-0.23.1-vendor.tar.gz
 
 BuildRequires:  cargo
 BuildRequires:  cargo-rpm-macros
@@ -42,8 +42,8 @@ Source repository: https://github.com/nett00n/hyprland-copr
 COPR repository:   https://copr.fedorainfracloud.org/coprs/nett00n/hyprland/
 
 Package info:
-Tag:               v0.23.0
-Commit:            395395dca481465c7a467aacccc87d8a1209225b
+Tag:               v0.23.1
+Commit:            a10ea53b2e9504da8f616852553eabc8dc0142de
 
 %prep
 %autosetup -p1 -n Satty-%{version}
@@ -70,6 +70,6 @@ Development files for satty.
 %files devel
 
 %changelog
-* Wed Nov 25 2026 nett00n <copr@nett00n.org> - 0.23.0-1
+* Mon Dec 21 2026 nett00n <copr@nett00n.org> - 0.23.1-1
 
-- Updating version to v0.23.0
+- Updating version to v0.23.1
